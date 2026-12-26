@@ -1,4 +1,4 @@
-/* Section headings and cards shared by the CV and Works pages */
+/* Section headings and cards shared by the CV and Works pages (card style also on the home page) */
 
 .page__content h2.section-title,
 .page__content h3.section-title {
@@ -36,8 +36,8 @@
     background: none;
 }
 
-/* Same corners and hover shadow for the entries and the other cards of the CV */
-.page__content :is(.card.entry, #about-me, .language.card) {
+/* Same corners and hover shadow for the entries, the other cards of the CV and the home cards */
+.page__content :is(.card.entry, #about-me, .language.card, #abstract > .card) {
     border-radius: 12px;
 
     &:hover {
@@ -45,7 +45,7 @@
     }
 }
 
-.page__content .card.entry {
+.page__content :is(.card.entry, #abstract > .card) {
     overflow: hidden;
 
     > .card-header {
