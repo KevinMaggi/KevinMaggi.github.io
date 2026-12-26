@@ -1,0 +1,148 @@
+/* Section headings and cards shared by the CV and Works pages */
+
+.page__content h2.section-title,
+.page__content h3.section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.15em;
+    margin-top: 2.25rem;
+
+    .section-icon {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        flex: none;
+        width: 1.8em;
+        height: 1.8em;
+        border-radius: 8px;
+        background: #f0f2f4;
+        font-size: 0.85em;
+    }
+
+    .section-icon i {
+        margin: 0;
+    }
+}
+
+.page__content h2.section-title {
+    border-bottom-width: 3px;
+}
+
+.page__content h3.section-title {
+    margin-top: 1.75rem;
+}
+
+.page__content h3.section-title .section-icon {
+    background: none;
+}
+
+.page__content .card.entry {
+    border-radius: 12px;
+    overflow: hidden;
+
+    &:hover {
+        box-shadow: 0 6px 18px rgba(31, 35, 40, 0.12);
+    }
+
+    > .card-header {
+        background: #f6f8fa;
+
+        .card-link:focus-visible {
+            opacity: 1;
+        }
+    }
+
+    > .card-footer {
+        background: #f6f8fa;
+    }
+
+    > .controls.card-footer {
+        padding: 0 1rem;
+
+        .details {
+            padding-bottom: 0.75rem;
+        }
+    }
+
+    .entry-action {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        min-height: 44px;
+        margin: 0;
+        padding: 0;
+        border: 0;
+
+        &:focus-visible {
+            outline: 2px solid #0b5ed7;
+            outline-offset: -2px;
+            box-shadow: none;
+        }
+    }
+
+    .details-btn i {
+        margin: 0;
+    }
+
+    .details-btn.expanded i {
+        transform: rotate(180deg);
+    }
+
+}
+
+/* Resource a publication, talk or thesis does not have (Works) */
+.page__content .card.entry .btn.missing {
+    cursor: default;
+    border: 1px dashed #d0d7de;
+    color: #8c959f;
+
+    i {
+        opacity: 0.45;
+    }
+}
+
+/* Download button in the CV banner */
+.page__hero--overlay a.btn[href$=".pdf"] {
+    margin-top: 0.5rem;
+    padding: 0.6em 1.2em;
+    border: 2px solid #fff;
+    border-radius: 999px;
+    background: #fff;
+    color: #0a4eb3;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-shadow: none;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
+
+    &:hover,
+    &:focus-visible {
+        background: #0b5ed7;
+        color: #fff;
+    }
+
+    &:focus-visible {
+        outline: 3px solid #fff;
+        outline-offset: 3px;
+    }
+}
+
+/* Pills: stronger than Bootstrap's subtle tints, lighter than the solid fills */
+$pill-colors: (
+    primary:   (#a9c9fc, #052c65, #5c97f5),
+    success:   (#a6dcbf, #073d24, #5cb888),
+    info:      (#a5e9f7, #043f4c, #45c6de),
+    secondary: (#cfd5dc, #1f2328, #a5aeb8),
+    dark:      (#cfd5dc, #1f2328, #a5aeb8)
+);
+
+.page__content :is(.card.entry, #languages-list, #soft-skills-list, #personal-interests-list) {
+    @each $name, $c in $pill-colors {
+        .badge.text-bg-#{$name},
+        .badge.bg-#{$name}-subtle {
+            background-color: nth($c, 1) !important;
+            color: nth($c, 2) !important;
+            box-shadow: inset 0 0 0 1px nth($c, 3);
+        }
+    }
+}
