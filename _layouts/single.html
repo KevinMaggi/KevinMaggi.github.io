@@ -43,11 +43,41 @@ layout: default
         {% if page.toc %}
           <aside class="sidebar__right {% if page.toc_sticky %}sticky{% endif %}">
             <nav class="toc">
-              <header><p class="nav__title"><i class="fas fa-{{ page.toc_icon | default: 'file-alt' }} fa-fw"></i> {{ page.toc_label | default: site.data.ui-text[site.locale].toc_label | default: "On this page" }}</p></header>
-                {%- comment -%}Modified to <p> for accessibility{%- endcomment -%}
-              {% include toc.html sanitize=false html=content h_min=1 h_max=6 class="toc__menu" skip_no_ids=true %}
+              <header>
+                <button type="button" class="nav__title toc__toggle" aria-expanded="true" aria-controls="toc-content">
+                  <span><i class="fas fa-{{ page.toc_icon | default: 'file-alt' }} fa-fw" aria-hidden="true"></i> {{ page.toc_label | default: site.data.ui-text[site.locale].toc_label | default: "On this page" }}</span>
+                  <i class="fas fa-chevron-down toc__chevron" aria-hidden="true"></i>
+                </button>
+              </header>
+              <div id="toc-content">
+                {% include toc.html sanitize=false html=content h_min=1 h_max=6 class="toc__menu" skip_no_ids=true %}
+              </div>
             </nav>
           </aside>
+          {%- comment -%} The TOC can be opened and closed: it starts closed on small screens and stays open without JavaScript {%- endcomment -%}
+          <script>
+            (function () {
+              var toc = document.querySelector('.sidebar__right .toc');
+              var toggle = toc.querySelector('.toc__toggle');
+              var small = window.matchMedia('(max-width: 1023px)');
+
+              function setOpen(open) {
+                toggle.setAttribute('aria-expanded', open);
+                toc.classList.toggle('toc--closed', !open);
+              }
+
+              toggle.addEventListener('click', function () {
+                setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+              });
+              toc.addEventListener('click', function (event) {
+                if (small.matches && event.target.closest('a')) setOpen(false);
+              });
+              small.addEventListener('change', function () {
+                setOpen(!small.matches);
+              });
+              setOpen(!small.matches);
+            })();
+          </script>
         {% endif %}
         {{ content }}
         {% if page.link %}<div><a href="{{ page.link }}" class="btn btn--primary">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
