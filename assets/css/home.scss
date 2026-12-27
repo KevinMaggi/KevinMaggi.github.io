@@ -21,11 +21,17 @@
     font-size: larger;
     font-size: xx-large;
     text-align: center;
-    margin-bottom: 20px;
+    margin-bottom: 5px;
     
     #name {
         font-weight: 900;
     }
+}
+
+#intro {
+    text-align: center;
+    max-width: 40em;
+    margin: 0 auto 20px;
 }
 
 #abstract {
@@ -51,7 +57,11 @@
     .card-link {
         position: relative;
         float: right;
-        opacity: 0;
+        opacity: 0.45;
+        
+        &:focus-visible {
+            opacity: 1;
+        }
     }
 
     .job {
@@ -134,4 +144,9 @@
             -webkit-transform: rotateY(360deg);
         }
     }
+}
+
+// keeps the banner title clear of the overlapping photo
+.page-home .page__hero--overlay .wrapper {
+    padding-bottom: 100px;
 }

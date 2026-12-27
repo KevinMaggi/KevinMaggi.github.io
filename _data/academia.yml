@@ -16,6 +16,13 @@
 #     name:
 #     acronym:
 #     url:
+#   hard-skills:
+#     - 
+#   tech-skills:
+#     - 
+#   soft-skills:
+#     - name: 
+#       description: (optional)
 #   description: |-
   
 - key: scholarship_researcher_2024
@@ -36,5 +43,12 @@
     name: Software Technology Laboratory
     acronym: STLab
     url: https://stlab.dinfo.unifi.it
+  hard-skills:
+    - Data Analysis
+    - Literature Review
+    - Scientific Writing
+  tech-skills:
+    - Python
+    - R
   description: |-
     Conducting a research project in collaboration with Fondazione Cassa di Risparmio di Firenze and School 42 in Florence with the aim of identifying factors that have a positive impact on education and training in the field of software engineering and programming.

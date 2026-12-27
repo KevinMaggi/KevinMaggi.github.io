@@ -15,7 +15,11 @@
 #       awards:
 #         -
 #   description: |-
-#   skills:
+#   hard-skills:
+#     - 
+#   tech-skills:
+#     - 
+#   soft-skills:
 #     - name: 
 #       description: 
 
@@ -47,7 +51,7 @@
         - Regional 3x3 Referee
   description: |-
     Ten years of experience officiating over 600 games across various levels, including youth and senior championships: first as a referee, up to the sixth-tier league in Italy; now as a table official. The referee's responsibilities include enforcing game rules and managing on-court situations sensibly; the table official's duties concern managing the game and shot clocks and maintaining the score sheet and stats. Effective collaboration from both sides is essential to ensure fair competition and compliance with game procedures.
-  skills:
+  soft-skills:
     - name: Decision-Making Under Pressure
       description: Developed the ability to make accurate and high-stakes decisions in fast-paced and high-pressure environments.
     - name: Rule Interpretation and Application

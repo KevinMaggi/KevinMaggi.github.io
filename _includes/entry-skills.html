@@ -1,0 +1,9 @@
+{%- comment -%}
+    All the skills in the details of an entry.
+    Parameters: entry (with optional hard-skills, tech-skills, soft-skills),
+                soft_label (default "Soft skills")
+{%- endcomment -%}
+{%- assign soft_label = include.soft_label | default: "Soft skills" -%}
+{%- include skill-pills.html skills=include.entry.hard-skills kind="hard" label="Hard skills" -%}
+{%- include skill-pills.html skills=include.entry.tech-skills kind="tech" label="Tech skills" -%}
+{%- include skill-pills.html skills=include.entry.soft-skills kind="soft" label=soft_label -%}

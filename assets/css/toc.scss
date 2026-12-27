@@ -78,3 +78,8 @@
         }
     }
 }
+
+/* Space between icon and title: a margin, so that it is not underlined with the link */
+.sidebar__right .toc .toc__menu .section-icon {
+    margin-right: 0.3em;
+}

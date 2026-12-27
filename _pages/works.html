@@ -22,7 +22,7 @@ toc_label: My works
 toc_icon: book-open
 ---
 
-<p>Here you can find the complete list of my publications, that you can find also on my <a href="https://scholar.google.com/citations?user=18ohcmAAAAAJ" rel="noopener noreferrer nofollow external me"><i class="fa fa-brands fa-google-scholar"></i>Google Scholar profile</a>, presentations I've given, talks I've been invited to, and my thesis works. You can find my other works, such as university projects I'm proud of, on my <a href="https://github.com/KevinMaggi" rel="noopener noreferrer nofollow external me"><i class="fa fa-brands fa-github"></i>Github profile</a>.</p>
+<p>Here you can find my publications (also listed on my <a href="https://scholar.google.com/citations?user=18ohcmAAAAAJ" rel="noopener noreferrer nofollow external me"><i class="fa fa-brands fa-google-scholar"></i>Google Scholar profile</a>), the presentations and invited talks I have given, and my theses. Other work, such as university projects I'm proud of, is on my <a href="https://github.com/KevinMaggi" rel="noopener noreferrer nofollow external me"><i class="fa fa-brands fa-github"></i>GitHub profile</a>.</p>
 
 <h2 id="publications" class="section-title"><span class="section-icon"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></span>&nbsp;Publications</h2>
 
@@ -30,10 +30,10 @@ toc_icon: book-open
 {%- for publication in site.data.publications -%}
     <li id="{{- publication.key -}}" class="publication card entry">
         <div class="info card-header">
-            <span class="year badge rounded-pill text-bg-secondary">
+            <span class="year badge rounded-pill pill-date">
                 {{- publication.year -}}
             </span>
-            <span class="type badge rounded-pill text-bg-primary">
+            <span class="type badge rounded-pill pill-kind">
                 <span>
                 {%- case publication.venue_type -%}
                     {%- when "workshop" -%}
@@ -51,12 +51,12 @@ toc_icon: book-open
             {%- endif -%}
             </span>
         {% if publication.extension_of %}
-            <a href="#{{- publication.extension_of -}}" class="extension badge rounded-pill bg-info-subtle text-info-emphasis link-offset-1" title="Go to the extended work">
+            <a href="#{{- publication.extension_of -}}" class="extension badge rounded-pill pill-related link-offset-1" title="Go to the extended work">
                 <span>extension of</span><i class="fa fa-solid fa-arrow-up-right-from-square"></i>
             </a>
         {%- endif -%}
         {% if publication.extended_by %}
-            <a href="#{{- publication.extended_by -}}" class="extension badge rounded-pill bg-info-subtle text-info-emphasis link-offset-1" title="Go to the extension work">
+            <a href="#{{- publication.extended_by -}}" class="extension badge rounded-pill pill-related link-offset-1" title="Go to the extension work">
                 <span>extended by</span><i class="fa fa-solid fa-arrow-up-right-from-square"></i>
             </a>
         {%- endif -%}
@@ -150,7 +150,7 @@ toc_icon: book-open
             <ul class="awards list-unstyled">
             {% for award in publication.awards %}
                 <li class="award">
-                    <a href="{%- if award.link contains 'https://' or award.link contains 'www.' -%}{{- award.link -}}{%- else -%}{{- site.url -}}/assets/awards/{{- award.link -}}{%- endif -%}" target="_blank" class="badge rounded-pill bg-success-subtle text-success-emphasis" title="{{- award.alt -}}">
+                    <a href="{%- if award.link contains 'https://' or award.link contains 'www.' -%}{{- award.link -}}{%- else -%}{{- site.url -}}/assets/awards/{{- award.link -}}{%- endif -%}" target="_blank" class="badge rounded-pill pill-award" title="{{- award.alt -}}">
                         <i class="fa-solid fa-award"></i>
                         <span>{{- award.name -}}</span>
                     </a>
@@ -315,10 +315,10 @@ toc_icon: book-open
 {%- for speaking in site.data.speakings -%}
     <li id="{{- speaking.key -}}" class="speaking card entry">
         <div class="info card-header">
-            <span class="year badge rounded-pill text-bg-secondary">
+            <span class="year badge rounded-pill pill-date">
                 {{- speaking.year -}}
             </span>
-            <span class="type badge rounded-pill text-bg-primary">
+            <span class="type badge rounded-pill pill-kind">
                 <span>
                 {%- case speaking.event_type -%}
                     {%- when "presentation" -%}
@@ -334,7 +334,7 @@ toc_icon: book-open
             {%- endif -%}
             </span>
         {% if speaking.publication %}
-            <a href="#{{- speaking.publication -}}" class="relating-to badge rounded-pill bg-info-subtle text-info-emphasis link-offset-1" title="Go to the related publication">
+            <a href="#{{- speaking.publication -}}" class="relating-to badge rounded-pill pill-related link-offset-1" title="Go to the related publication">
                 <span>relating to</span><i class="fa fa-solid fa-arrow-up-right-from-square"></i>
             </a>
         {%- endif -%}
@@ -456,10 +456,10 @@ toc_icon: book-open
 {%- for thesis in site.data.theses -%}
     <li id="{{- thesis.type -}}_{{- thesis.year -}}" class="thesis card entry">
         <div class="info card-header">
-            <span class="year badge rounded-pill text-bg-secondary">
+            <span class="year badge rounded-pill pill-date">
                 {{- thesis.year -}}
             </span>
-            <span class="type badge rounded-pill text-bg-primary">
+            <span class="type badge rounded-pill pill-kind">
                 <span>
                 {%- case thesis.type -%}
                     {%- when "master" -%}
@@ -512,7 +512,7 @@ toc_icon: book-open
             <ul class="awards list-unstyled">
             {% for award in thesis.awards %}
                 <li class="award">
-                    <a href="{%- if award.link contains 'https://' or award.link contains 'www.' -%}{{- award.link -}}{%- else -%}{{- site.url -}}/assets/awards/{{- award.link -}}{%- endif -%}" target="_blank" class="badge rounded-pill bg-success-subtle text-success-emphasis" title="{{- award.alt -}}">
+                    <a href="{%- if award.link contains 'https://' or award.link contains 'www.' -%}{{- award.link -}}{%- else -%}{{- site.url -}}/assets/awards/{{- award.link -}}{%- endif -%}" target="_blank" class="badge rounded-pill pill-award" title="{{- award.alt -}}">
                         <i class="fa-solid fa-award"></i>
                         <span>{{- award.name -}}</span>
                     </a>

@@ -21,7 +21,16 @@
 #     url:
 #   positions:
 #     - 
+#   hard-skills:
+#     - 
+#   tech-skills:
+#     - 
+#   soft-skills:
+#     - name: 
+#       description: (optional)
 #   description: |-
+#   areas-of-work: (optional, listed below the description)
+#     - 
 
 
 - key: jaewa2025 
@@ -35,8 +44,31 @@
     country: Italy
   positions:
     - Software Developer
+  hard-skills:
+    - Software Analysis
+    - Software Design
+    - Application Development
+    - System Integration
+  tech-skills:
+    - Java
+    - TypeScript
+    - Apache Camel
+    - Liquibase
+    - Quarkus
+    - Spring Boot
+    - MongoDB
+    - Relational Databases
+    - Angular
+    - Vue.js
+    - Git
+    - Docker
+    - Kafka
   description: |-
     Analysis, Design, and Development of custom Applications that meet specific needs, along with Integration Solutions that enable existing software to communicate effectively.
+  areas-of-work:
+    - Full-stack three-tier architecture web applications
+    - Integrated software systems for industrial process management, built on end-to-end RFID tracking of individual items
+    # - Intelligent Transport Systems (ITS) and motorway surveillance systems
 - link:
     id: scholarship_researcher_2024
     list: academia

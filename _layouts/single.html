@@ -50,7 +50,11 @@ layout: default
                 </button>
               </header>
               <div id="toc-content">
-                {% include toc.html sanitize=false html=content h_min=1 h_max=6 class="toc__menu" skip_no_ids=true %}
+                {%- comment -%} Drop the space between icon and title of the headings, or it gets underlined: toc.scss spaces them {%- endcomment -%}
+                {%- capture toc_entries -%}
+                  {% include toc.html sanitize=false html=content h_min=1 h_max=6 class="toc__menu" skip_no_ids=true %}
+                {%- endcapture -%}
+                {{ toc_entries | replace: '</span>&nbsp;', '</span>' }}
               </div>
             </nav>
           </aside>

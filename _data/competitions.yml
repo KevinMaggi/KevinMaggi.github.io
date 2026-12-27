@@ -17,7 +17,11 @@
 #         - title: 
 #           speciality: 
 #   description: |-
-#   skills:
+#   hard-skills:
+#     - 
+#   tech-skills:
+#     - 
+#   soft-skills:
 #     - name: 
 #       description: 
 
@@ -43,7 +47,7 @@
           speciality: team
   description: |-
     Active participation in the Italian Mathematical Olympiad during high school years, competing in individual and school-team events, reaching twice the national team final. Team competitions involve tackling complex mathematical problems collaboratively under strict time constraints, requiring strategic division of tasks and effective communication to develop the most advantageous team strategy. These contests combine creativity, logical reasoning, and teamwork, offering a challenging and engaging problem-solving environment.
-  skills:
+  soft-skills:
     - name: Problem-Solving
       description: Developed advanced analytical and creative thinking skills to address complex and unconventional problems.
     - name: Critical Thinking

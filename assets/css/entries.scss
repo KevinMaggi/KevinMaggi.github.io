@@ -32,8 +32,23 @@
     margin-top: 1.75rem;
 }
 
-.page__content h3.section-title .section-icon {
-    background: none;
+/* Font size Bootstrap gives to h2, used to line up with the first level headings */
+.page__content {
+    --h2-size: calc(1.325rem + 0.9vw);
+
+    @media (min-width: 1200px) {
+        --h2-size: 2rem;
+    }
+}
+
+/* Subheading icons take the same horizontal space as the first level ones (1.8em at 0.85em), without the square */
+.page__content h3.section-title {
+    gap: calc(var(--h2-size) * 0.15);
+
+    .section-icon {
+        width: calc(var(--h2-size) * 1.53);
+        background: none;
+    }
 }
 
 /* Same corners and hover shadow for the entries, the other cards of the CV and the home cards */
@@ -131,19 +146,25 @@
     }
 }
 
-/* Pills: stronger than Bootstrap's subtle tints, lighter than the solid fills */
+/* Pills: one colour for each kind of information, never shared between kinds.
+   Use the pill-<kind> class in the markup, and add a new colour for a new kind.
+   Each kind: (background, text, border) */
 $pill-colors: (
-    primary:   (#a9c9fc, #052c65, #5c97f5),
-    success:   (#a6dcbf, #073d24, #5cb888),
-    info:      (#a5e9f7, #043f4c, #45c6de),
-    secondary: (#cfd5dc, #1f2328, #a5aeb8),
-    dark:      (#cfd5dc, #1f2328, #a5aeb8)
+    date:       (#cfd5dc, #1f2328, #a5aeb8), // years and periods
+    kind:       (#a5e9f7, #043f4c, #45c6de), // field, activity, degree or publication type
+    hard:       (#a9c9fc, #052c65, #5c97f5), // hard skills
+    tech:       (#ffc48f, #572600, #f08a30), // tech skills
+    language:   (#3d4654, #ffffff, #252c36), // language skills
+    soft:       (#ffe770, #4a3b00, #dcbc12), // soft skills
+    award:      (#a6dcbf, #073d24, #5cb888), // grades, awards, titles won
+    credential: (#f5b7bc, #58090e, #e8747e), // qualifications and competition levels
+    interest:   (#d5c2f6, #2c0b5e, #a882e8), // personal interests
+    related:    (#ffffff, #1f2328, #6e7781)  // links to a related work
 );
 
-.page__content :is(.card.entry, #languages-list, #soft-skills-list, #personal-interests-list) {
+.page__content :is(.card.entry, #languages-list, .skills-list, #personal-interests-list) {
     @each $name, $c in $pill-colors {
-        .badge.text-bg-#{$name},
-        .badge.bg-#{$name}-subtle {
+        .badge.pill-#{$name} {
             background-color: nth($c, 1) !important;
             color: nth($c, 2) !important;
             box-shadow: inset 0 0 0 1px nth($c, 3);

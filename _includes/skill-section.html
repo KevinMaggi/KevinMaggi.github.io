@@ -1,0 +1,32 @@
+{%- comment -%}
+    Section listing the skills of all the entries, hidden while there are none.
+    Each skill is listed once and links to the first experience that has it: jobs, academia, education, sport, then competitions.
+    Parameters: field (key in the data), kind (pill colour), id, title, icon
+{%- endcomment -%}
+{%- assign experiences = site.data.jobs | concat: site.data.academia | concat: site.data.titles | concat: site.data.sport | concat: site.data.competitions -%}
+{%- assign listed = "|" -%}
+{%- capture pills -%}
+{%- for experience in experiences -%}
+    {%- for item in experience[include.field] -%}
+        {%- assign skill = item.name | default: item -%}
+        {%- assign marker = skill | prepend: "|" | append: "|" -%}
+        {%- unless listed contains marker -%}
+        {%- assign listed = listed | append: skill | append: "|" -%}
+        <div class="skill">
+            <a href="#{{- experience.key -}}" title="Go to the related experience">
+                {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
+                <span class="badge rounded-pill pill-{{ include.kind }}">{{- skill -}}</span>
+                {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
+            </a>
+        </div>
+        {% endunless -%}
+    {%- endfor -%}
+{%- endfor -%}
+{%- endcapture -%}
+{%- if listed != "|" -%}
+<h3 id="{{ include.id }}" class="section-title"><span class="section-icon"><i class="fa-solid {{ include.icon }} fa-fw" aria-hidden="true"></i></span>&nbsp;{{ include.title }}</h3>
+
+<div id="{{ include.id }}-list" class="skills-list">
+{{ pills }}
+</div>
+{%- endif -%}

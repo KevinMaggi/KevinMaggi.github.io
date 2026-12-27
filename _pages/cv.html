@@ -25,8 +25,8 @@ toc_label: Curriculum Vitae
 toc_icon: file-lines
 ---
 
-Here, you will find an extensive outline of my educational background, professional experience, and personal interests, all of which have shaped who I am today, as well as contributed to the development of both my hard and soft skills.<br>
-For a more comprehensive and detailed overview of my background, please feel free to download my complete CV.
+Here you will find an outline of my educational background, professional experience and personal interests, all of which have shaped who I am today and contributed to the development of my hard and soft skills.<br>
+For a more detailed overview, you can download my complete CV.
 
 <h2 id="about" class="section-title"><span class="section-icon"><i class="fa-solid fa-user fa-fw" aria-hidden="true"></i></span>&nbsp;About me</h2>
 
@@ -42,19 +42,19 @@ For a more comprehensive and detailed overview of my background, please feel fre
 
 <h2 id="job" class="section-title"><span class="section-icon"><i class="fa-solid fa-id-badge fa-fw" aria-hidden="true"></i></span>&nbsp;Work Experience</h2>
 
-<ul id="jobs-list" class="list-unstyled">
+<ul id="jobs-list" class="list-unstyled timeline">
 {%- for job in site.data.jobs -%}
 {%- if job.link -%}
 {%- assign position = site.data.[job.link.list][job.link.index] -%}
-    <li id="{{- job.link.id -}}_mirror" class="title card entry">
+    <li id="{{- job.link.id -}}_mirror" class="title card entry{% unless position.to %} current{% endunless %}">
         <div class="info card-header">
             <div class="year">
-                <span class="badge rounded-pill text-bg-secondary">
+                <span class="badge rounded-pill pill-date">
                     {{- position.from }} - {% if position.to -%} {{- position.to -}} {%- else -%} current {%- endif -%}
                 </span>
             </div>
             <div class="field">
-                <span class="badge rounded-pill bg-info-subtle text-info-emphasis">
+                <span class="badge rounded-pill pill-kind">
                     {{- job.field }}
                 </span>
             </div>
@@ -76,24 +76,34 @@ For a more comprehensive and detailed overview of my background, please feel fre
             {%- if position.institution.url -%}
                 </a>
             {%- endif -%}
-                &#32;<span class="place">({{ position.institution.city }}, {{ position.institution.country }})</span>
+                &#32;<span class="text-nowrap"><span class="place">({{ position.institution.city }}, {{ position.institution.country }})</span>
                 <a href="#{{- job.link.id -}}" title="Go to this experience">
                     <i class="fa-solid fa-circle-arrow-right fa-fw"></i>
                     <span class="visually-hidden">Go to this experience</span>
-                </a>
+                </a></span>
             </div>
         </div>
+    {%- if position.hard-skills or position.tech-skills or position.soft-skills -%}
+        <div class="controls card-footer">
+            <button type="button" name="Details" aria-label="Details: {{ position.position }}" title="Show details" aria-controls="{{- job.link.id -}}_mirror-details" aria-expanded="false" class="details-btn entry-action btn">
+                <i class="fa-solid fa-chevron-down fa-fw" aria-hidden="true"></i>
+            </button>
+            <div class="details" id="{{- job.link.id -}}_mirror-details">
+                {%- include entry-skills.html entry=position -%}
+            </div>
+        </div>
+    {%- endif -%}
     </li>
 {%- else -%}
-    <li id="{{- job.key -}}" class="title card entry">
+    <li id="{{- job.key -}}" class="title card entry{% unless job.to %} current{% endunless %}">
         <div class="info card-header">
             <div class="year">
-                <span class="badge rounded-pill text-bg-secondary">
+                <span class="badge rounded-pill pill-date">
                     {{- job.from }} - {% if job.to -%} {{- job.to -}} {%- else -%} current {%- endif -%}
                 </span>
             </div>
             <div class="field">
-                <span class="badge rounded-pill bg-info-subtle text-info-emphasis">
+                <span class="badge rounded-pill pill-kind">
                     {{- job.field }}
                 </span>
             </div>
@@ -164,6 +174,17 @@ For a more comprehensive and detailed overview of my background, please feel fre
                 <div class="title-description">
                     <span class="label">Description</span>: {{ job.description }}
                 </div>
+            {%- if job.areas-of-work -%}
+                <div class="areas-of-work">
+                    <span class="label">Areas of work</span>:
+                    <ul>
+                    {%- for area in job.areas-of-work -%}
+                        <li>{{- area -}}</li>
+                    {%- endfor -%}
+                    </ul>
+                </div>
+            {%- endif -%}
+                {%- include entry-skills.html entry=job -%}
                 <div class="links">
                     
                 </div>
@@ -177,12 +198,12 @@ For a more comprehensive and detailed overview of my background, please feel fre
 
 <h2 id="academia" class="section-title"><span class="section-icon"><i class="fa-solid fa-building-columns fa-fw" aria-hidden="true"></i></span>&nbsp;Academic Career</h2>
 
-<ul id="academic-positions-list" class="list-unstyled">
+<ul id="academic-positions-list" class="list-unstyled timeline">
 {%- for position in site.data.academia -%}
-    <li id="{{- position.key -}}" class="title card entry">
+    <li id="{{- position.key -}}" class="title card entry{% unless position.to %} current{% endunless %}">
         <div class="info card-header">
             <div class="year">
-                <span class="badge rounded-pill text-bg-secondary">
+                <span class="badge rounded-pill pill-date">
                     {{- position.from }} - {% if position.to -%} {{- position.to -}} {%- else -%} current {%- endif -%}
                 </span>
             </div>
@@ -245,6 +266,7 @@ For a more comprehensive and detailed overview of my background, please feel fre
                 <div class="title-description">
                     <span class="label">Description</span>: {{ position.description }}
                 </div>
+                {%- include entry-skills.html entry=position -%}
                 <div class="links">
                     
                 </div>
@@ -262,17 +284,17 @@ For additional information about my research activity and publications, please v
 
 <h2 id="education" class="section-title"><span class="section-icon"><i class="fa-solid fa-graduation-cap fa-fw" aria-hidden="true"></i></span>&nbsp;Education</h2>
 
-<ul id="titles-list" class="list-unstyled">
+<ul id="titles-list" class="list-unstyled timeline">
 {%- for title in site.data.titles -%}
     <li id="{{- title.key -}}" class="title card entry">
         <div class="info card-header">
             <div class="year">
-                <span class="badge rounded-pill text-bg-secondary">
+                <span class="badge rounded-pill pill-date">
                     {{- title.year -}}
                 </span>
             </div>
             <div class="type">
-                <span class="badge rounded-pill text-bg-primary">
+                <span class="badge rounded-pill pill-kind">
                     <span>
                     {%- case title.type -%}
                         {%- when "master" -%}
@@ -316,7 +338,7 @@ For additional information about my research activity and publications, please v
         {% if title.grade -%}
             <div class="grade">
                 <span class="label">Final grade</span>:
-                <span class="badge rounded-pill bg-success-subtle text-success-emphasis">
+                <span class="badge rounded-pill pill-award">
                     {{- title.grade -}}
                     <small class="scale">
                     {%- case title.type -%}
@@ -338,7 +360,7 @@ For additional information about my research activity and publications, please v
                 <ul class="awards-list list-unstyled">
                 {%- for award in title.awards -%}
                     <li class="award">
-                        <a href="{%- if award.link contains 'https://' or award.link contains 'www.' -%}{{- award.link -}}{%- else -%}{{- site.url -}}/assets/awards/{{- award.link -}}{%- endif -%}" target="_blank" class="badge rounded-pill bg-success-subtle text-success-emphasis" title="{{- award.alt -}}">
+                        <a href="{%- if award.link contains 'https://' or award.link contains 'www.' -%}{{- award.link -}}{%- else -%}{{- site.url -}}/assets/awards/{{- award.link -}}{%- endif -%}" target="_blank" class="badge rounded-pill pill-award" title="{{- award.alt -}}">
                             <i class="fa-solid fa-award"></i>
                             <span>{{- award.name -}}</span>
                         </a>
@@ -386,6 +408,7 @@ For additional information about my research activity and publications, please v
                     </a>
                 {% endif %}
                 </div>
+                {%- include entry-skills.html entry=title -%}
                 <div class="links">
                     
                 </div>
@@ -400,17 +423,17 @@ For additional information about my research activity and publications, please v
 
 <h3 id="sport" class="section-title"><span class="section-icon"><i class="fa-solid fa-basketball fa-fw" aria-hidden="true"></i></span>&nbsp;Sport</h3>
 
-<ul id="sport-activities-list" class="list-unstyled">
+<ul id="sport-activities-list" class="list-unstyled timeline">
 {%- for activity in site.data.sport -%}
-    <li id="{{- activity.key -}}" class="activity card entry">
+    <li id="{{- activity.key -}}" class="activity card entry{% unless activity.to %} current{% endunless %}">
         <div class="info card-header">
             <div class="year">
-                <span class="badge rounded-pill text-bg-secondary">
+                <span class="badge rounded-pill pill-date">
                     {{- activity.from }} - {% if activity.to -%} {{- activity.to -}} {%- else -%} current {%- endif -%}
                 </span>
             </div>
             <div class="denomination">
-                <span class="badge rounded-pill bg-info-subtle text-info-emphasis">
+                <span class="badge rounded-pill pill-kind">
                     <span>{{- activity.denomination -}}</span>
                 </span>
             </div>
@@ -424,7 +447,7 @@ For additional information about my research activity and publications, please v
             {%- for role in activity.roles -%}
                 <li>
                     <div class="year">
-                        <span class="badge rounded-pill text-bg-secondary">
+                        <span class="badge rounded-pill pill-date">
                             {{- role.from }} - {% if role.to -%} {{- role.to -}} {%- else -%} current {%- endif -%}
                         </span>
                     </div>
@@ -446,7 +469,7 @@ For additional information about my research activity and publications, please v
                             <span class="label">Qualifications</span>:
                         {% for qualification in role.qualifications -%}
                             <div class="qualification">
-                                <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis">
+                                <span class="badge rounded-pill pill-credential">
                                     {{- qualification -}}
                                 </span>
                             </div>
@@ -458,7 +481,7 @@ For additional information about my research activity and publications, please v
                             <span class="label">Awards</span>:
                         {% for award in role.awards -%}
                             <div class="award">
-                                <span class="badge rounded-pill bg-success-subtle text-success-emphasis">
+                                <span class="badge rounded-pill pill-award">
                                     {{- award -}}
                                 </span>
                             </div>
@@ -479,19 +502,7 @@ For additional information about my research activity and publications, please v
                 <div class="activity-description">
                     <span class="label">Description</span>: {{ activity.description }}
                 </div>
-                <div class="activity-skills">
-                    <span class="label">Acquired skills</span>: 
-                    <ul class="skills">
-                    {%- for skill in activity.skills -%}
-                        <li class="skill">
-                            <span class="badge rounded-pill bg-success-subtle text-success-emphasis">
-                                {{- skill.name -}}
-                            </span>
-                            {{ skill.description -}}
-                        </li>
-                    {%- endfor -%}
-                    </ul>
-                </div>
+                {%- include entry-skills.html entry=activity soft_label="Acquired skills" -%}
                 <div class="links">
                     
                 </div>
@@ -504,17 +515,17 @@ For additional information about my research activity and publications, please v
 
 <h3 id="competitions" class="section-title"><span class="section-icon"><i class="fa-solid fa-ranking-star fa-fw" aria-hidden="true"></i></span>&nbsp;Competitions</h3>
 
-<ul id="competition-activities-list" class="list-unstyled">
+<ul id="competition-activities-list" class="list-unstyled timeline">
 {%- for activity in site.data.competitions -%}
-    <li id="{{- activity.key -}}" class="activity card entry">
+    <li id="{{- activity.key -}}" class="activity card entry{% unless activity.to %} current{% endunless %}">
         <div class="info card-header">
             <div class="year">
-                <span class="badge rounded-pill text-bg-secondary">
+                <span class="badge rounded-pill pill-date">
                     {{- activity.from }} - {% if activity.to -%} {{- activity.to -}} {%- else -%} current {%- endif -%}
                 </span>
             </div>
             <div class="denomination">
-                <span class="badge rounded-pill bg-info-subtle text-info-emphasis">
+                <span class="badge rounded-pill pill-kind">
                     <span>{{- activity.denomination -}}</span>
                 </span>
             </div>
@@ -529,7 +540,7 @@ For additional information about my research activity and publications, please v
                 <li>
                 {%- if event.to -%}
                     <div class="year">
-                        <span class="badge rounded-pill text-bg-secondary">
+                        <span class="badge rounded-pill pill-date">
                             {{- event.from }} - {% if event.to -%} {{- event.to -}} {%- else -%} current {%- endif -%}
                         </span>
                     </div>
@@ -552,7 +563,7 @@ For additional information about my research activity and publications, please v
                             <span class="label">Levels</span>:
                         {% for level in event.levels -%}
                             <div class="level">
-                                <span class="badge rounded-pill text-bg-primary">
+                                <span class="badge rounded-pill pill-credential">
                                     {{- level.level -}}
                                 {%- if level.speciality -%}
                                     &nbsp;&#9168;&nbsp;<small>{{- level.speciality -}}</small>
@@ -567,7 +578,7 @@ For additional information about my research activity and publications, please v
                             <span class="label">Titles</span>:
                         {% for title in event.titles -%}
                             <div class="title">
-                                <span class="badge rounded-pill bg-success-subtle text-success-emphasis">
+                                <span class="badge rounded-pill pill-award">
                                     {{- title.title -}}
                                 {%- if title.speciality -%}
                                     &nbsp;&#9168;&nbsp;<small>{{- title.speciality -}}</small>
@@ -591,19 +602,7 @@ For additional information about my research activity and publications, please v
                 <div class="activity-description">
                     <span class="label">Description</span>: {{ activity.description }}
                 </div>
-                <div class="activity-skills">
-                    <span class="label">Acquired skills</span>: 
-                    <ul class="skills">
-                    {%- for skill in activity.skills -%}
-                        <li class="skill">
-                            <span class="badge rounded-pill bg-success-subtle text-success-emphasis">
-                                {{- skill.name -}}
-                            </span>
-                            {{ skill.description -}}
-                        </li>
-                    {%- endfor -%}
-                    </ul>
-                </div>
+                {%- include entry-skills.html entry=activity soft_label="Acquired skills" -%}
                 <div class="links">
                     
                 </div>
@@ -627,26 +626,26 @@ For additional information about my research activity and publications, please v
             </div>
         {%- if language.certificate -%}
             <div class="certificate">
-                <span class="badge rounded-pill text-bg-primary">
+                <span class="badge rounded-pill pill-language">
                     {{- language.certificate.name -}}&nbsp;&#9168;&nbsp;<small>{{- language.certificate.level -}}</small>
                 </span>
             </div>
         {%- elsif language.skills -%}
             <div class="skills">
-                <div class="skill badge rounded-pill text-bg-dark">
+                <div class="skill badge rounded-pill pill-language">
                     <span><i class="fa-solid fa-headphones fa-fw"></i></span>&nbsp;&#9168;&nbsp;<span>Listening</span>&nbsp;&#9168;&nbsp;<span>{{- language.skills.listening -}}</span>
                 </div>
-                <div class="skill badge rounded-pill text-bg-dark">
+                <div class="skill badge rounded-pill pill-language">
                     <span><i class="fa-solid fa-book-open fa-fw"></i></span>&nbsp;&#9168;&nbsp;<span>Reading</span>&nbsp;&#9168;&nbsp;<span>{{- language.skills.reading -}}</span>
                 </div>
-                <div class="skill badge rounded-pill text-bg-dark">
+                <div class="skill badge rounded-pill pill-language">
                     <span><i class="fa-solid fa-pen-fancy fa-fw"></i></span>&nbsp;&#9168;&nbsp;<span>Writing</span>&nbsp;&#9168;&nbsp;<span>{{- language.skills.writing -}}</span>
                 </div>
                 <br>
-                <div class="skill badge rounded-pill text-bg-dark">
+                <div class="skill badge rounded-pill pill-language">
                     <span><i class="fa-solid fa-envelope-open-text fa-fw"></i></span>&nbsp;&#9168;&nbsp;<span>Spoken production</span>&nbsp;&#9168;&nbsp;<span>{{- language.skills.spoken-production -}}</span>
                 </div>
-                <div class="skill badge rounded-pill text-bg-dark">
+                <div class="skill badge rounded-pill pill-language">
                     <span><i class="fa-solid fa-bullhorn fa-fw"></i></span>&nbsp;&#9168;&nbsp;<span>Spoken interaction</span>&nbsp;&#9168;&nbsp;<span>{{- language.skills.spoken-interaction -}}</span>
                 </div>
             </div>
@@ -657,22 +656,11 @@ For additional information about my research activity and publications, please v
 </ul>
 
 
-<h3 id="soft-skills" class="section-title"><span class="section-icon"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i></span>&nbsp;Soft Skills</h3>
+{% include skill-section.html field="hard-skills" kind="hard" id="hard-skills" title="Hard Skills" icon="fa-screwdriver-wrench" %}
 
-<div id="soft-skills-list">
-{%- assign experiences = site.data.sport | concat: site.data.competitions -%}
-{%- for experience in experiences -%}
-    {%- for skill in experience.skills -%}
-        <div class="skill">
-            <a href="#{{- experience.key -}}" title="Go to the related experience">
-                {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
-                <span class="badge rounded-pill text-bg-success">{{- skill.name -}}</span>
-                {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
-            </a>
-        </div>
-    {% endfor -%}
-{%- endfor -%}
-</div>
+{% include skill-section.html field="tech-skills" kind="tech" id="tech-skills" title="Tech Skills" icon="fa-laptop-code" %}
+
+{% include skill-section.html field="soft-skills" kind="soft" id="soft-skills" title="Soft Skills" icon="fa-layer-group" %}
 
 
 <h2 id="personal-interests" class="section-title"><span class="section-icon"><i class="fa-solid fa-person fa-fw" aria-hidden="true"></i></span>&nbsp;Personal Interests</h2>
@@ -680,7 +668,7 @@ For additional information about my research activity and publications, please v
 <div id="personal-interests-list">
 {%- for interest in site.data.about-me.interests -%}
     <div class="interest">
-        <span class="badge rounded-pill text-bg-info"><i class="fa-solid {{ interest.icon }} fa-fw"></i>&nbsp;{{- interest.name -}}</span>
+        <span class="badge rounded-pill pill-interest"><i class="fa-solid {{ interest.icon }} fa-fw"></i>&nbsp;{{- interest.name -}}</span>
     </div>
 {% endfor -%}
 </div>

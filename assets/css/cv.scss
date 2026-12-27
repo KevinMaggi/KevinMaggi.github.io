@@ -109,8 +109,20 @@ h3, .h3 {
                 font-style: normal;
             }
             
-            .title-description {
+            .title-description, .areas-of-work {
                 font-size: smaller;
+            }
+
+            .areas-of-work {
+                margin-top: 0.5rem;
+
+                ul {
+                    margin: 0;
+
+                    li {
+                        font-size: inherit;
+                    }
+                }
             }
 
             .thesis-title {
@@ -210,7 +222,7 @@ h3, .h3 {
             display: none;
             font-weight: 300;
             
-            .activity-description, .activity-skills {
+            .activity-description {
                 font-size: smaller;
             }
             
@@ -218,19 +230,7 @@ h3, .h3 {
                 font-weight: 500;
                 font-style: normal;
             }
-            
-            .skills {
-                list-style: none;
-                padding: 0;
-                
-                .skill {
-                    
-                    .badge {
-                        font-size: inherit;
-                    }
-                }
-            }
-                
+                            
             &.show {
                 display: block;
             }
@@ -255,7 +255,7 @@ h3, .h3 {
     }
 }
 
-#soft-skills-list {
+.skills-list {
     text-align: center;
     margin-bottom: 1rem;
     
@@ -308,4 +308,105 @@ h3, .h3 {
 
 div .fa {
     margin-right: 5px;
+}
+
+/* Skills in the details of an entry */
+.page__content .card.entry .entry-skills {
+    margin-top: 0.5rem;
+    font-size: smaller;
+
+    ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+        margin: 0.25rem 0 0;
+        padding: 0;
+
+        li {
+            margin: 0;
+        }
+    }
+
+    .badge {
+        font-size: inherit;
+    }
+
+    /* Skills with a description, one per line */
+    &.described {
+        margin-top: 0;
+        font-weight: 300;
+
+        ul {
+            display: block;
+            margin: 0 0 1rem;
+
+            li {
+                margin-bottom: 0.5em;
+                font-size: inherit;
+            }
+        }
+    }
+}
+
+/* Timeline aside the cards. The line is centred under the icon of the section heading, which takes
+   the same space in headings and subheadings (see entries.scss) */
+$timeline-color: #adb5bd;
+$timeline-dot: 1rem;
+$timeline-dot-y: 1.25rem;
+$timeline-gap: 1rem;
+
+.page__content ul.timeline {
+    --indent: calc(var(--h2-size) * 1.68); /* cards start where the heading text starts */
+    --line-x: calc(var(--h2-size) * 0.765); /* centre of the heading icon */
+    padding-left: var(--indent);
+
+    > li.card.entry {
+        position: relative;
+        /* The line and the dot are outside the card. !important beats the clipping rule of entries.scss, whose #abstract selector weighs more */
+        overflow: visible !important;
+        margin-bottom: $timeline-gap;
+
+        /* Without clipping, header and footer need their own corners */
+        > .card-header {
+            border-radius: 11px 11px 0 0;
+        }
+
+        > .card-footer {
+            border-radius: 0 0 11px 11px;
+        }
+
+        &::before,
+        &::after {
+            content: "";
+            position: absolute;
+        }
+
+        /* Line, reaching the next dot. The 1px is the card border, from which positions start */
+        &::before {
+            top: $timeline-dot-y;
+            bottom: -($timeline-gap + $timeline-dot-y);
+            left: calc(var(--line-x) - var(--indent) - 1px - 1.5px);
+            width: 3px;
+            background: $timeline-color;
+        }
+
+        &:last-child::before {
+            display: none;
+        }
+
+        /* Dot: hollow for past experiences, filled for ongoing ones */
+        &::after {
+            top: $timeline-dot-y - $timeline-dot * 0.5;
+            left: calc(var(--line-x) - var(--indent) - 1px - #{$timeline-dot * 0.5});
+            width: $timeline-dot;
+            height: $timeline-dot;
+            border: 3px solid $timeline-color;
+            border-radius: 50%;
+            background: #fff;
+        }
+
+        &.current::after {
+            background: $timeline-color;
+        }
+    }
 }

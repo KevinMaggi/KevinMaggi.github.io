@@ -1,0 +1,18 @@
+{%- comment -%}
+    Skills of one kind of one entry, hidden while there are none.
+    A skill is either a name, shown as a pill in a row, or a name with a description, shown one per line.
+    Parameters: skills (list), kind (pill colour), label
+{%- endcomment -%}
+{%- if include.skills -%}
+<div class="entry-skills{% if include.skills[0].description %} described{% endif %}">
+<span class="label">{{ include.label }}</span>:
+<ul class="list-unstyled" aria-label="{{ include.label }}">
+{%- for skill in include.skills -%}
+    <li><span class="badge rounded-pill pill-{{ include.kind }}">{{- skill.name | default: skill -}}</span>
+    {%- if skill.description %} {{ skill.description }}{% endif -%}
+    </li>
+    {% comment %} Keep a space between pills {% endcomment %}
+{%- endfor -%}
+</ul>
+</div>
+{%- endif -%}
