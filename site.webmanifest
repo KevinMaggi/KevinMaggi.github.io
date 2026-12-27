@@ -1,40 +1,25 @@
 {
-  "manifest_version": 2,
-  "version": "0.0.1",
-  "lang": "en-EN",
+  "id": "/",
+  "lang": "en",
+  "dir": "ltr",
   "name": "Kevin Maggi",
   "short_name": "Kevin Maggi",
   "description": "Kevin Maggi's personal website",
-  "start_url": "./",
-  "scope": ".",
-  "icons": [
-    {
-      "src": "/assets/images/favicon/web-app-manifest-192x192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "/assets/images/favicon/web-app-manifest-192x192-maskable.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/assets/images/favicon/web-app-manifest-512x512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "/assets/images/favicon/web-app-manifest-512x512-maskable.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    }
-  ],
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
   "theme_color": "#1a1a1a",
   "background_color": "#ececec",
-  "display": "standalone",
-  "orientation":"portrait"
+  "categories": ["education", "personalization"],
+  "icons": [
+    { "src": "/assets/images/favicon/web-app-manifest-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/images/favicon/web-app-manifest-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/images/favicon/web-app-manifest-192x192-maskable.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/assets/images/favicon/web-app-manifest-512x512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Curriculum Vitae", "short_name": "CV", "url": "/cv/" },
+    { "name": "Works and publications", "short_name": "Works", "url": "/works/" },
+    { "name": "Quotations", "url": "/quotations/" }
+  ]
 }

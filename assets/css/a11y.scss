@@ -1,0 +1,56 @@
+/* Accessibility */
+
+/* Keyboard focus always visible */
+a:focus-visible,
+button:focus-visible,
+pre:focus-visible {
+    outline: 2px solid #0b5ed7;
+    outline-offset: 2px;
+}
+
+.masthead a:focus-visible,
+.masthead button:focus-visible {
+    outline-offset: -2px;
+}
+
+/* Links that only show on hover also show when focused */
+.page__content .header-link:focus-visible,
+.page__content .card.entry .card-link:focus-visible {
+    opacity: 1;
+}
+
+/* Without a pointer that hovers they are always visible */
+@media (hover: none) {
+    .page__content .header-link,
+    .page__content .card.entry .card-link,
+    .page__content #abstract > .card .card-link {
+        opacity: 0.75;
+    }
+}
+
+/* Enough contrast for the arrows of the home cards */
+.page__content #abstract > .card .card-link:not(:hover):not(:focus-visible) {
+    opacity: 0.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    #icons a:hover {
+        transform: none;
+    }
+}
+
+/* Separator between roles and between events (CV) */
+#sport-activities-list .roles > li + li,
+#competition-activities-list .events > li + li {
+    margin-top: 5px;
+    padding-top: 5px;
+    border-top: 1px solid $border-color;
+}

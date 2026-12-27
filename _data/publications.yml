@@ -207,7 +207,7 @@
     edition: 28
   doi: 10.1145/3661167.3661206
   repository: "https://github.com/KevinMaggi/CLAIM_rep-pkg"
-  rep_pkg: "doi.org/10.6084/m9.figshare.25379212"
+  rep_pkg: "https://doi.org/10.6084/m9.figshare.25379212"
   manuscript: ease2024
   slides: ease2024
   abstract: |-

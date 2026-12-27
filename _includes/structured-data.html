@@ -1,0 +1,46 @@
+{%- comment -%}
+    Structured data (schema.org) of the home page: the website and the person it is about.
+    Built from the data files, so it follows the CV.
+{%- endcomment -%}
+{%- assign job = site.data.jobs[0] -%}
+{%- if job.link -%}
+    {%- assign position = site.data[job.link.list][job.link.index] -%}
+    {%- assign job_title = position.position -%}
+    {%- assign employer = position.institution -%}
+{%- else -%}
+    {%- assign job_title = job.positions[0] -%}
+    {%- assign employer = job.institution -%}
+{%- endif -%}
+{%- assign school = site.data.titles[0].institution -%}
+{%- assign profiles = site.author.links | map: "url" | concat: site.profiles | uniq -%}
+{%- assign home = "/" | absolute_url -%}
+{%- assign website = home | append: "#website" -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": {{ website | jsonify }},
+      "url": {{ home | jsonify }},
+      "name": {{ site.title | jsonify }}
+    },
+    {
+      "@type": "ProfilePage",
+      "url": {{ home | jsonify }},
+      "isPartOf": { "@id": {{ website | jsonify }} },
+      "mainEntity": {
+        "@type": "Person",
+        "name": {{ site.author.name | jsonify }},
+        "url": {{ home | jsonify }},
+        "image": {{ site.author.avatar | absolute_url | jsonify }},
+        "honorificSuffix": "M.Sc.",
+        "jobTitle": {{ job_title | jsonify }},
+        "worksFor": { "@type": "Organization", "name": {{ employer.name | jsonify }}, "url": {{ employer.url | jsonify }} },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": {{ school.name | jsonify }}, "url": {{ school.url | jsonify }} },
+        "sameAs": {{ profiles | jsonify }}
+      }
+    }
+  ]
+}
+</script>

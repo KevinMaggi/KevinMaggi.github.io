@@ -9,6 +9,7 @@ description: "Kevin Maggi, software developer with an academic background."
 header:
   overlay_color: "#5e616c"
   overlay_image: assets/images/headers/home.webp
+  og_image: /assets/images/social/home.jpg
   caption:
 
 author_profile: false
@@ -19,7 +20,7 @@ toc_icon:
 ---
 
 <div id="photo">
-    <img src="assets/images/bio-photo.webp" draggable="false" alt="Photograph of Kevin">
+    <img src="assets/images/bio-photo.webp" draggable="false" alt="Photograph of Kevin" width="250" height="250" fetchpriority="high">
 </div>
 
 <div id="sign"><span id="name">Kevin Maggi</span>, M.Sc.</div>
@@ -34,7 +35,7 @@ toc_icon:
         <div class="info card-header">
             <span class="label">My qualification:</span>
             <a href="/cv/#{{- title.key -}}" title="Go to this degree" class="card-link">
-                <i class="fa-solid fa-circle-arrow-right fa-fw"></i>
+                <i class="fa-solid fa-circle-arrow-right fa-fw" aria-hidden="true"></i>
                 <span class="visually-hidden">Go to this degree</span>
             </a>
         </div>
@@ -71,11 +72,11 @@ toc_icon:
     <div id="current-employment" class="card">
     {%- assign job = site.data.jobs[0] -%}
     {%- if job.link -%}
-    {%- assign position = site.data.[job.link.list][job.link.index] -%}
+    {%- assign position = site.data[job.link.list][job.link.index] -%}
         <div class="card-header">
             <span class="label">My current employment:</span>
             <a href="/cv/#{{- job.link.id -}}" title="Go to this experience" class="card-link">
-                <i class="fa-solid fa-circle-arrow-right fa-fw"></i>
+                <i class="fa-solid fa-circle-arrow-right fa-fw" aria-hidden="true"></i>
                 <span class="visually-hidden">Go to this experience</span>
             </a>
         </div>
@@ -100,7 +101,7 @@ toc_icon:
         <div class="card-header">
             <span class="label">My current employment:</span>
             <a href="/cv/#{{- job.key -}}" title="Go to this experience" class="card-link">
-                <i class="fa-solid fa-circle-arrow-right fa-fw"></i>
+                <i class="fa-solid fa-circle-arrow-right fa-fw" aria-hidden="true"></i>
                 <span class="visually-hidden">Go to this experience</span>
             </a>
         </div>
@@ -137,7 +138,7 @@ toc_icon:
         <div class="card-header">
             <span class="label">My last publication:</span>
             <a href="/works/#{{- publication.key -}}" title="Go to this publication" class="card-link">
-                <span class="fa-solid fa-circle-arrow-right fa-fw"></span>
+                <span class="fa-solid fa-circle-arrow-right fa-fw" aria-hidden="true"></span>
                 <span class="visually-hidden">Go to this publication</span>
             </a>
         </div>
@@ -229,14 +230,13 @@ toc_icon:
 </div>
 
 <div id="icons">
-    <a href="https://www.linkedin.com/in/makev97" target="_blank" title="My Linkedin Profile"><i class="fa-fw fa-brands fa-linkedin"></i></a>
+    <a href="https://www.linkedin.com/in/makev97" target="_blank" title="My Linkedin Profile" aria-label="My Linkedin Profile"><i class="fa-fw fa-brands fa-linkedin" aria-hidden="true"></i></a>
     
-    <a href="https://github.com/KevinMaggi" target="_blank" title="My GitHub Profile"><i class="fa-fw fa-brands fa-github"></i></a>
+    <a href="https://github.com/KevinMaggi" target="_blank" title="My GitHub Profile" aria-label="My GitHub Profile"><i class="fa-fw fa-brands fa-github" aria-hidden="true"></i></a>
     
-    <a href="https://scholar.google.com/citations?user=18ohcmAAAAAJ" target="_blank" title="My Google Scholar Page"><i class="fa-fw fa-brands fa-google-scholar"></i></a>
+    <a href="https://scholar.google.com/citations?user=18ohcmAAAAAJ" target="_blank" title="My Google Scholar Page" aria-label="My Google Scholar Page"><i class="fa-fw fa-brands fa-google-scholar" aria-hidden="true"></i></a>
     
-    <a href="https://orcid.org/0009-0001-0651-805X" target="_blank" title="My ORCID Page"><i class="fa-fw fa-brands fa-orcid"></i></a>
+    <a href="https://orcid.org/0009-0001-0651-805X" target="_blank" title="My ORCID Page" aria-label="My ORCID Page"><i class="fa-fw fa-brands fa-orcid" aria-hidden="true"></i></a>
     
-    <a href="https://www.researchgate.net/profile/Kevin-Maggi-4" target="_blank" title="My ResearchGate Profile"><i class="fa-fw fa-brands fa-researchgate"></i></a>
+    <a href="https://www.researchgate.net/profile/Kevin-Maggi-4" target="_blank" title="My ResearchGate Profile" aria-label="My ResearchGate Profile"><i class="fa-fw fa-brands fa-researchgate" aria-hidden="true"></i></a>
 </div>
-

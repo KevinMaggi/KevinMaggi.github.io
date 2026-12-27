@@ -9,28 +9,28 @@ source "https://rubygems.org"
 # This will help ensure the proper Jekyll version is running.
 # Happy Jekylling!
 
-gem "jekyll", "~> 4.3.3"
+gem "jekyll", "~> 4.4.1"
 
 # Minimal Mistakes theme
-gem "minimal-mistakes-jekyll", "~> 4.26.2"
-
-# If you have any plugins, put them here!
-group :jekyll_plugins do
-  gem "jekyll-seo-tag", "~> 2.8.0"
-  gem "jekyll-compose", "~> 0.12.0"
-end
+gem "minimal-mistakes-jekyll", "~> 4.28.1"
 
 # To fix the bunch of warnings during the Jekyll serving, due to incompatible syntax of Minimal Mistakes' SASS files with Dart SASS (warning until Dart SASS 2.0 release, then error), block the version of jekyll-sass-converter plugin to 2.2.0, which uses deprecated SASSC instead of Dart SASS
 # gem 'jekyll-sass-converter', '~> 2.2'
 
+# Liquid 4 (the version Jekyll 4 uses) needs bigdecimal, which Ruby 3.4 and later no longer load by default
+gem "bigdecimal", "~> 4.1"
+
+# The theme's jekyll-gist plugin warns at every build unless this is installed
+gem "faraday-retry", "~> 2.4"
+
 # Windows and JRuby does not include zoneinfo files, so bundle the tzinfo-data gem and associated library.
-platforms :mingw, :x64_mingw, :mswin, :jruby do
-  gem "tzinfo", ">= 1", "< 3"
-  gem "tzinfo-data"
+platforms :windows, :jruby do
+  gem "tzinfo", "~> 2.0"
+  gem "tzinfo-data", "~> 1.2026"
 end
 
 # Performance-booster for watching directories on Windows
-gem "wdm", "~> 0.1.1", :platforms => [:mingw, :x64_mingw, :mswin]
+gem "wdm", "~> 0.2.0", :platforms => [:windows]
 
 # Lock `http_parser.rb` gem to `v0.6.x` on JRuby builds since newer versions of the gem do not have a Java counterpart.
 gem "http_parser.rb", "~> 0.6.0", :platforms => [:jruby]

@@ -31,8 +31,6 @@ theme: minimal-mistakes-jekyll
 
 plugins:
   - jekyll-sitemap
-  - jekyll-seo-tag
-  - jekyll-compose
 
 # Exclude from processing.
 # The following items will not be processed, by default.
@@ -55,6 +53,20 @@ plugins:
 #   - vendor/ruby/
 
 include: ["_pages"]
+exclude: ["CLAUDE.md"] # notes for Claude Code, not part of the website
+
+# Stylesheets from the CDN (the service worker saves them for offline use).
+# Always exact versions, never "latest".
+fontawesome_css: "https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"
+bootstrap_css: "https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+academicons_css: "https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1.9.6/css/academicons.min.css"
+
+sass:
+  style: compressed
+  # The theme's stylesheets use Sass features that are deprecated, and can't be fixed from here:
+  # hide the warnings of files on the load path, and those about @import, which the theme requires
+  quiet_deps: true
+  silence_deprecations: ["import"]
 
 # ---------------
 # Minimal Mistakes theme configuration
@@ -101,17 +113,17 @@ bing_site_verification: "3EA7B155211A0F10071160AF3C6BAEC5"
 twitter: # TODO
   username: "MaKev97"
 facebook: # TODO
-  publisher: "MaKev97" # ?
   username: "MaKev97"
 og_image: "/assets/images/masthead_logo.png" # TODO
-social:
-  type: Person
-  name: "Kevin Maggi"
-  links:
-    - "https://twitter.com/MaKev97"
-    - "https://www.facebook.com/MaKev97/"
-    - "https://www.instagram.com/makev97/"
-    - "https://www.linkedin.com/in/makev97"
+# Other profiles of the same person, for the structured data of the home page (with author.links).
+# The theme's "social" setting is left out: its block would only repeat these.
+profiles:
+  - "https://twitter.com/MaKev97"
+  - "https://www.facebook.com/MaKev97/"
+  - "https://www.instagram.com/makev97/"
+  - "https://dblp.org/pid/378/0545.html"
+  - "https://dl.acm.org/profile/99661241119"
+  - "https://www.scopus.com/authid/detail.uri?authorId=59202467200"
 
 # Author
 author:
@@ -154,7 +166,12 @@ defaults:
       type: pages
     values:
       layout: single
-      
+  # exported slide material: not pages of their own, keep it out of the sitemap
+  - scope:
+      path: "assets/interactives"
+    values:
+      sitemap: false
+
 compress_html:
   clippings: all
   ignore:

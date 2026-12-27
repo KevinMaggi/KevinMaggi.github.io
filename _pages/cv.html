@@ -5,6 +5,7 @@ permalink: /cv/
 layout: single
 classes: wide
 
+description: "Curriculum vitae of Kevin Maggi, software developer: work experience, academic career, education and skills."
 excerpt: "My resumé: who I am, what I have studied, which are my interests, and what I am doing currently"
 header:
   overlay_color: "#666666"
@@ -12,7 +13,7 @@ header:
   overlay_filter: 0.15
   image:
   image_description:
-  og_image:
+  og_image: /assets/images/social/cv.jpg
   caption:
   actions:
     - label: "<i class='fa-solid fa-file-lines fa-fw' aria-hidden='true'></i> Download CV (PDF)"
@@ -45,7 +46,7 @@ For a more detailed overview, you can download my complete CV.
 <ul id="jobs-list" class="list-unstyled timeline">
 {%- for job in site.data.jobs -%}
 {%- if job.link -%}
-{%- assign position = site.data.[job.link.list][job.link.index] -%}
+{%- assign position = site.data[job.link.list][job.link.index] -%}
     <li id="{{- job.link.id -}}_mirror" class="title card entry{% unless position.to %} current{% endunless %}">
         <div class="info card-header">
             <div class="year">
@@ -59,7 +60,7 @@ For a more detailed overview, you can download my complete CV.
                 </span>
             </div>
             <a href="#{{- job.link.id -}}_mirror" title="Permalink" class="card-link">
-                <span class="fa-solid fa-link fa-fw"></span>
+                <span class="fa-solid fa-link fa-fw" aria-hidden="true"></span>
                 <span class="visually-hidden">Permalink</span>
             </a>
         </div>
@@ -78,7 +79,7 @@ For a more detailed overview, you can download my complete CV.
             {%- endif -%}
                 &#32;<span class="text-nowrap"><span class="place">({{ position.institution.city }}, {{ position.institution.country }})</span>
                 <a href="#{{- job.link.id -}}" title="Go to this experience">
-                    <i class="fa-solid fa-circle-arrow-right fa-fw"></i>
+                    <i class="fa-solid fa-circle-arrow-right fa-fw" aria-hidden="true"></i>
                     <span class="visually-hidden">Go to this experience</span>
                 </a></span>
             </div>
@@ -108,7 +109,7 @@ For a more detailed overview, you can download my complete CV.
                 </span>
             </div>
             <a href="#{{- job.key -}}" title="Permalink" class="card-link">
-                <span class="fa-solid fa-link fa-fw"></span>
+                <span class="fa-solid fa-link fa-fw" aria-hidden="true"></span>
                 <span class="visually-hidden">Permalink</span>
             </a>
         </div>
@@ -208,7 +209,7 @@ For a more detailed overview, you can download my complete CV.
                 </span>
             </div>
             <a href="#{{- position.key -}}" title="Permalink" class="card-link">
-                <span class="fa-solid fa-link fa-fw"></span>
+                <span class="fa-solid fa-link fa-fw" aria-hidden="true"></span>
                 <span class="visually-hidden">Permalink</span>
             </a>
         </div>
@@ -277,7 +278,7 @@ For a more detailed overview, you can download my complete CV.
 </ul>
 
 <div class="alert alert-info" role="alert">
-For additional information about my research activity and publications, please visit the <a href="/works" class="alert-link"><i class="fa fa-book-open fa-fw"></i>Work page</a>. There, you will find a comprehensive overview of my projects and contributions to the field.
+For additional information about my research activity and publications, please visit the <a href="/works/" class="alert-link"><i class="fa fa-book-open fa-fw" aria-hidden="true"></i>Work page</a>. There, you will find a comprehensive overview of my projects and contributions to the field.
 </div>
 
 
@@ -313,7 +314,7 @@ For additional information about my research activity and publications, please v
                 </span>
             </div>
             <a href="#{{- title.key -}}" title="Permalink" class="card-link">
-                <span class="fa-solid fa-link fa-fw"></span>
+                <span class="fa-solid fa-link fa-fw" aria-hidden="true"></span>
                 <span class="visually-hidden">Permalink</span>
             </a>
         </div>
@@ -361,7 +362,7 @@ For additional information about my research activity and publications, please v
                 {%- for award in title.awards -%}
                     <li class="award">
                         <a href="{%- if award.link contains 'https://' or award.link contains 'www.' -%}{{- award.link -}}{%- else -%}{{- site.url -}}/assets/awards/{{- award.link -}}{%- endif -%}" target="_blank" class="badge rounded-pill pill-award" title="{{- award.alt -}}">
-                            <i class="fa-solid fa-award"></i>
+                            <i class="fa-solid fa-award" aria-hidden="true"></i>
                             <span>{{- award.name -}}</span>
                         </a>
                     </li>
@@ -381,9 +382,9 @@ For additional information about my research activity and publications, please v
                 <div class="thesis-title">
                     <span class="label">Thesis</span>: {{ title.thesis-title }}
                 {% if title.thesis-link %}
-                    <a href="{{- site.url -}}/works#{{- title.thesis-link -}}" title="Thesis work" class="work">
+                    <a href="{{- site.url -}}/works/#{{- title.thesis-link -}}" title="Thesis work" class="work">
                     {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
-                        <i class="fa-solid fa-link fa-fw"></i>
+                        <i class="fa-solid fa-link fa-fw" aria-hidden="true"></i>
                     {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
                         <span class="visually-hidden">Link to thesis work</span>
                     {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
@@ -392,7 +393,7 @@ For additional information about my research activity and publications, please v
                 {% if title.thesis-doc %}
                     <a href="{{- site.url -}}/assets/theses/{{- title.thesis-doc -}}.pdf" target="_blank" title="Thesis document" class="document">
                     {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
-                        <i class="fa-solid fa-file-lines fa-fw"></i>
+                        <i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i>
                     {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
                         <span class="visually-hidden">Link to thesis document</span>
                     {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
@@ -401,7 +402,7 @@ For additional information about my research activity and publications, please v
                 {% if title.thesis-slides %}
                     <a href="{{- site.url -}}/assets/slides/{{- title.thesis-doc -}}.pdf" target="_blank" title="Thesis slides" class="slides">
                     {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
-                        <i class="fa-solid fa-chalkboard fa-fw"></i>
+                        <i class="fa-solid fa-chalkboard fa-fw" aria-hidden="true"></i>
                     {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
                         <span class="visually-hidden">Link to thesis slides</span>
                     {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
@@ -438,7 +439,7 @@ For additional information about my research activity and publications, please v
                 </span>
             </div>
             <a href="#{{- activity.key -}}" title="Permalink" class="card-link">
-                <span class="fa-solid fa-link fa-fw"></span>
+                <span class="fa-solid fa-link fa-fw" aria-hidden="true"></span>
                 <span class="visually-hidden">Permalink</span>
             </a>
         </div>
@@ -490,7 +491,7 @@ For additional information about my research activity and publications, please v
                     {%- endif -%}
                     </div>
                 </li>
-                {%- unless forloop.last -%} <hr aria-hidden="true"> {% endunless -%}
+                {%- unless forloop.last -%} {% endunless -%}
             {%- endfor -%}
             </ul>
         </div>
@@ -530,7 +531,7 @@ For additional information about my research activity and publications, please v
                 </span>
             </div>
             <a href="#{{- activity.key -}}" title="Permalink" class="card-link">
-                <span class="fa-solid fa-link fa-fw"></span>
+                <span class="fa-solid fa-link fa-fw" aria-hidden="true"></span>
                 <span class="visually-hidden">Permalink</span>
             </a>
         </div>
@@ -590,7 +591,6 @@ For additional information about my research activity and publications, please v
                     {%- endif -%}
                     </div>
                 </li>
-                {%- unless forloop.last -%} <hr> {% endunless -%}
             {%- endfor -%}
             </ul>
         </div>
@@ -633,20 +633,20 @@ For additional information about my research activity and publications, please v
         {%- elsif language.skills -%}
             <div class="skills">
                 <div class="skill badge rounded-pill pill-language">
-                    <span><i class="fa-solid fa-headphones fa-fw"></i></span>&nbsp;&#9168;&nbsp;<span>Listening</span>&nbsp;&#9168;&nbsp;<span>{{- language.skills.listening -}}</span>
+                    <span><i class="fa-solid fa-headphones fa-fw" aria-hidden="true"></i></span>&nbsp;&#9168;&nbsp;<span>Listening</span>&nbsp;&#9168;&nbsp;<span>{{- language.skills.listening -}}</span>
                 </div>
                 <div class="skill badge rounded-pill pill-language">
-                    <span><i class="fa-solid fa-book-open fa-fw"></i></span>&nbsp;&#9168;&nbsp;<span>Reading</span>&nbsp;&#9168;&nbsp;<span>{{- language.skills.reading -}}</span>
+                    <span><i class="fa-solid fa-book-open fa-fw" aria-hidden="true"></i></span>&nbsp;&#9168;&nbsp;<span>Reading</span>&nbsp;&#9168;&nbsp;<span>{{- language.skills.reading -}}</span>
                 </div>
                 <div class="skill badge rounded-pill pill-language">
-                    <span><i class="fa-solid fa-pen-fancy fa-fw"></i></span>&nbsp;&#9168;&nbsp;<span>Writing</span>&nbsp;&#9168;&nbsp;<span>{{- language.skills.writing -}}</span>
+                    <span><i class="fa-solid fa-pen-fancy fa-fw" aria-hidden="true"></i></span>&nbsp;&#9168;&nbsp;<span>Writing</span>&nbsp;&#9168;&nbsp;<span>{{- language.skills.writing -}}</span>
                 </div>
                 <br>
                 <div class="skill badge rounded-pill pill-language">
-                    <span><i class="fa-solid fa-envelope-open-text fa-fw"></i></span>&nbsp;&#9168;&nbsp;<span>Spoken production</span>&nbsp;&#9168;&nbsp;<span>{{- language.skills.spoken-production -}}</span>
+                    <span><i class="fa-solid fa-envelope-open-text fa-fw" aria-hidden="true"></i></span>&nbsp;&#9168;&nbsp;<span>Spoken production</span>&nbsp;&#9168;&nbsp;<span>{{- language.skills.spoken-production -}}</span>
                 </div>
                 <div class="skill badge rounded-pill pill-language">
-                    <span><i class="fa-solid fa-bullhorn fa-fw"></i></span>&nbsp;&#9168;&nbsp;<span>Spoken interaction</span>&nbsp;&#9168;&nbsp;<span>{{- language.skills.spoken-interaction -}}</span>
+                    <span><i class="fa-solid fa-bullhorn fa-fw" aria-hidden="true"></i></span>&nbsp;&#9168;&nbsp;<span>Spoken interaction</span>&nbsp;&#9168;&nbsp;<span>{{- language.skills.spoken-interaction -}}</span>
                 </div>
             </div>
         {%- endif -%}
@@ -668,7 +668,7 @@ For additional information about my research activity and publications, please v
 <div id="personal-interests-list">
 {%- for interest in site.data.about-me.interests -%}
     <div class="interest">
-        <span class="badge rounded-pill pill-interest"><i class="fa-solid {{ interest.icon }} fa-fw"></i>&nbsp;{{- interest.name -}}</span>
+        <span class="badge rounded-pill pill-interest"><i class="fa-solid {{ interest.icon }} fa-fw" aria-hidden="true"></i>&nbsp;{{- interest.name -}}</span>
     </div>
 {% endfor -%}
 </div>

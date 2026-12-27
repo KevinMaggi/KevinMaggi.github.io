@@ -5,6 +5,7 @@ permalink: /works/
 layout: single
 classes: wide
 
+description: "Publications, talks and theses by Kevin Maggi on software engineering, software architecture, microservices and technical debt."
 excerpt: "My research activity through the list of my works, publications, presentations, talks and theses"
 header:
   overlay_color: "#666666"
@@ -12,7 +13,7 @@ header:
   overlay_filter: 0.15
   image:
   image_description:
-  og_image:
+  og_image: /assets/images/social/works.jpg
   caption:
 
 author_profile: true
@@ -20,9 +21,10 @@ author_profile: true
 toc: true
 toc_label: My works
 toc_icon: book-open
+academicons: true
 ---
 
-<p>Here you can find my publications (also listed on my <a href="https://scholar.google.com/citations?user=18ohcmAAAAAJ" rel="noopener noreferrer nofollow external me"><i class="fa fa-brands fa-google-scholar"></i>Google Scholar profile</a>), the presentations and invited talks I have given, and my theses. Other work, such as university projects I'm proud of, is on my <a href="https://github.com/KevinMaggi" rel="noopener noreferrer nofollow external me"><i class="fa fa-brands fa-github"></i>GitHub profile</a>.</p>
+<p>Here you can find my publications (also listed on my <a href="https://scholar.google.com/citations?user=18ohcmAAAAAJ" rel="noopener noreferrer nofollow external me"><i class="fa fa-brands fa-google-scholar" aria-hidden="true"></i>Google Scholar profile</a>), the presentations and invited talks I have given, and my theses. Other work, such as university projects I'm proud of, is on my <a href="https://github.com/KevinMaggi" rel="noopener noreferrer nofollow external me"><i class="fa fa-brands fa-github" aria-hidden="true"></i>GitHub profile</a>.</p>
 
 <h2 id="publications" class="section-title"><span class="section-icon"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></span>&nbsp;Publications</h2>
 
@@ -52,16 +54,16 @@ toc_icon: book-open
             </span>
         {% if publication.extension_of %}
             <a href="#{{- publication.extension_of -}}" class="extension badge rounded-pill pill-related link-offset-1" title="Go to the extended work">
-                <span>extension of</span><i class="fa fa-solid fa-arrow-up-right-from-square"></i>
+                <span>extension of</span><i class="fa fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
             </a>
         {%- endif -%}
         {% if publication.extended_by %}
             <a href="#{{- publication.extended_by -}}" class="extension badge rounded-pill pill-related link-offset-1" title="Go to the extension work">
-                <span>extended by</span><i class="fa fa-solid fa-arrow-up-right-from-square"></i>
+                <span>extended by</span><i class="fa fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
             </a>
         {%- endif -%}
             <a href="#{{- publication.key -}}" title="Permalink" class="card-link">
-                <span class="fa-solid fa-link fa-fw"></span>
+                <span class="fa-solid fa-link fa-fw" aria-hidden="true"></span>
                 <span class="visually-hidden">Permalink</span>
             </a>
         </div>
@@ -151,7 +153,7 @@ toc_icon: book-open
             {% for award in publication.awards %}
                 <li class="award">
                     <a href="{%- if award.link contains 'https://' or award.link contains 'www.' -%}{{- award.link -}}{%- else -%}{{- site.url -}}/assets/awards/{{- award.link -}}{%- endif -%}" target="_blank" class="badge rounded-pill pill-award" title="{{- award.alt -}}">
-                        <i class="fa-solid fa-award"></i>
+                        <i class="fa-solid fa-award" aria-hidden="true"></i>
                         <span>{{- award.name -}}</span>
                     </a>
                 </li>
@@ -163,22 +165,22 @@ toc_icon: book-open
             <div class="controls">
             {% if publication.abstract %}
                 <button type="button" name="Abstract" aria-label="Abstract: {{ publication.title | escape }}" title="Toggle abstract" aria-controls="{{- publication.key -}}_abstract" aria-expanded="false" class="abstract-btn btn btn-sm btn-outline-dark">
-                    <i class="fa-solid fa-align-justify fa-fw"></i>
+                    <i class="fa-solid fa-align-justify fa-fw" aria-hidden="true"></i>
                     <span>Abstract</span>
                 </button>
             {% else %}
                 <div title="No abstract" aria-hidden="true" class="abstract-btn btn btn-sm missing">
-                    <i class="fa-solid fa-align-justify fa-fw"></i>
+                    <i class="fa-solid fa-align-justify fa-fw" aria-hidden="true"></i>
                 </div>
             {% endif %}
             {% if publication.bibtex %}
                 <button type="button" name="Reference" aria-label="BibTeX: {{ publication.title | escape }}" title="Toggle suggested reference" aria-controls="{{- publication.key -}}_reference" aria-expanded="false" class="reference-btn btn btn-sm btn-outline-dark">
-                    <i class="fa-solid fa-quote-left fa-fw"></i>
+                    <i class="fa-solid fa-quote-left fa-fw" aria-hidden="true"></i>
                     <span>BibTeX</span>
                 </button>
             {% else %}
                 <div title="No suggested reference" aria-hidden="true" class="abstract-btn btn btn-sm missing">
-                    <i class="fa-solid fa-quote-left fa-fw"></i>
+                    <i class="fa-solid fa-quote-left fa-fw" aria-hidden="true"></i>
                 </div>
             {% endif %}
             </div>
@@ -186,7 +188,7 @@ toc_icon: book-open
             {% if publication.manuscript %}
                 <a href="{{- site.url -}}/assets/publications/{{- publication.manuscript -}}.pdf" target="_blank" title="Author's Accepted Manuscript (post-print)" class="manuscript btn btn-sm btn-outline-primary">
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
-                    <i class="fa-solid fa-file-lines fa-fw"></i>
+                    <i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i>
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
                     <span class="visually-hidden">Link to Author's Accepted Manuscript (post-print)</span>
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
@@ -194,14 +196,14 @@ toc_icon: book-open
             {% else %}
                 <div class="manuscript btn btn-sm missing" aria-hidden="true" title="No manuscript">
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
-                    <i class="fa-solid fa-file-lines fa-fw"></i>
+                    <i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i>
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
                 </div>
             {% endif %}
             {% if publication.doi %}
                 <a href="https://doi.org/{{- publication.doi -}}" target="_blank" title="DOI link" class="doi btn btn-sm btn-outline-primary">
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
-                    <i class="ai ai-doi ai-fw"></i>
+                    <i class="ai ai-doi ai-fw" aria-hidden="true"></i>
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
                     <span class="visually-hidden">DOI link to publication</span>
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
@@ -209,18 +211,18 @@ toc_icon: book-open
             {% else %}
                 <div class="doi btn btn-sm missing" aria-hidden="true" title="No DOI link">
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
-                    <i class="ai ai-doi ai-fw"></i>
+                    <i class="ai ai-doi ai-fw" aria-hidden="true"></i>
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
                 </div>
             {% endif %}
             {% if publication.repository %}
                 <a href="{{- publication.repository -}}" target="_blank" title="Repository" class="repository btn btn-sm btn-outline-primary">
                 {%- if publication.repository contains 'github' -%}
-                    <i class="fa-brands fa-github fa-fw"></i>
+                    <i class="fa-brands fa-github fa-fw" aria-hidden="true"></i>
                 {%- elsif publication.repository contains 'gitlab' -%}
-                    <i class="fa-brands fa-gitlab fa-fw"></i>
+                    <i class="fa-brands fa-gitlab fa-fw" aria-hidden="true"></i>
                 {%- else -%}
-                    <i class="fa-brands fa-git-alt fa-fw"></i>
+                    <i class="fa-brands fa-git-alt fa-fw" aria-hidden="true"></i>
                 {%- endif -%}
                     <span class="visually-hidden">Link to repository</span>
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
@@ -228,18 +230,18 @@ toc_icon: book-open
             {% else %}
                 <div class="repository btn btn-sm missing" aria-hidden="true" title="No repository">
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
-                    <i class="fa-solid fa-code-branch fa-fw"></i>
+                    <i class="fa-solid fa-code-branch fa-fw" aria-hidden="true"></i>
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
                 </div>
             {% endif %}
             {% if publication.rep_pkg %}
                 <a href="{{- publication.rep_pkg -}}" target="_blank" title="Replication Package" class="rep-pkg btn btn-sm btn-outline-primary">
                 {%- if publication.rep_pkg contains 'figshare' -%}
-                    <i class="ai ai-figshare ai-fw"></i>
+                    <i class="ai ai-figshare ai-fw" aria-hidden="true"></i>
                 {%- elsif publication.rep_pkg contains 'zenodo' -%}
-                    <i class="ai ai-zenodo ai-fw"></i>
+                    <i class="ai ai-zenodo ai-fw" aria-hidden="true"></i>
                 {%- else -%}
-                    <i class="fa-solid fa-box-archive fa-fw"></i>
+                    <i class="fa-solid fa-box-archive fa-fw" aria-hidden="true"></i>
                 {%- endif -%}
                     <span class="visually-hidden">Link to replication package</span>
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
@@ -247,14 +249,14 @@ toc_icon: book-open
             {% else %}
                 <div class="rep-pkg btn btn-sm missing" aria-hidden="true" title="No Replication Package">
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
-                    <i class="fa-solid fa-box-archive fa-fw"></i>
+                    <i class="fa-solid fa-box-archive fa-fw" aria-hidden="true"></i>
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
                 </div>
             {% endif %}
             {% if publication.slides %}
                 <a href="{{- site.url -}}/assets/slides/{{- publication.slides -}}.pdf" target="_blank" title="Slides" class="slides btn btn-sm btn-outline-primary">
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
-                    <i class="fa-solid fa-chalkboard fa-fw"></i>
+                    <i class="fa-solid fa-chalkboard fa-fw" aria-hidden="true"></i>
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
                     <span class="visually-hidden">Link to slides</span>
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
@@ -262,7 +264,7 @@ toc_icon: book-open
             {% else %}
                 <div class="slides btn btn-sm missing" aria-hidden="true" title="No slides">
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
-                    <i class="fa-solid fa-chalkboard fa-fw"></i>
+                    <i class="fa-solid fa-chalkboard fa-fw" aria-hidden="true"></i>
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
                 </div>
             {% endif %}
@@ -289,13 +291,13 @@ toc_icon: book-open
 </ul>
 
 <div id="icons">
-    <a href="https://dblp.org/pid/378/0545.html" target="_blank" title="My DBLP Page"><i class="ai ai-fw ai-dblp"></i></a>
+    <a href="https://dblp.org/pid/378/0545.html" target="_blank" title="My DBLP Page" aria-label="My DBLP Page"><i class="ai ai-fw ai-dblp" aria-hidden="true"></i></a>
     
-    <a href="https://dl.acm.org/profile/99661241119" target="_blank" title="My ACM Digital Library Page"><i class="ai ai-fw ai-acm"></i><i class="ai ai-fw ai-acmdl"></i></a>
+    <a href="https://dl.acm.org/profile/99661241119" target="_blank" title="My ACM Digital Library Page" aria-label="My ACM Digital Library Page"><i class="ai ai-fw ai-acm" aria-hidden="true"></i><i class="ai ai-fw ai-acmdl" aria-hidden="true"></i></a>
     
-    <a href="https://www.scopus.com/authid/detail.uri?authorId=59202467200" target="_blank" title="My Elsevier Scopus Page"><i class="ai ai-fw ai-elsevier"></i><i class="ai ai-fw ai-scopus"></i></a>
+    <a href="https://www.scopus.com/authid/detail.uri?authorId=59202467200" target="_blank" title="My Elsevier Scopus Page" aria-label="My Elsevier Scopus Page"><i class="ai ai-fw ai-elsevier" aria-hidden="true"></i><i class="ai ai-fw ai-scopus" aria-hidden="true"></i></a>
     
-    <a href="https://link.springer.com/search?sortBy=newestFirst&dc.creator=Kevin%20Maggi" target="_blank" title="My Springer Link Page"><i class="ai ai-fw ai-springer"></i></a>
+    <a href="https://link.springer.com/search?sortBy=newestFirst&dc.creator=Kevin%20Maggi" target="_blank" title="My Springer Link Page" aria-label="My Springer Link Page"><i class="ai ai-fw ai-springer" aria-hidden="true"></i></a>
 </div>
 
 <div id="statistics" class="callout callout-info">
@@ -335,11 +337,11 @@ toc_icon: book-open
             </span>
         {% if speaking.publication %}
             <a href="#{{- speaking.publication -}}" class="relating-to badge rounded-pill pill-related link-offset-1" title="Go to the related publication">
-                <span>relating to</span><i class="fa fa-solid fa-arrow-up-right-from-square"></i>
+                <span>relating to</span><i class="fa fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
             </a>
         {%- endif -%}
             <a href="#{{- speaking.key -}}" title="Permalink" class="card-link">
-                <span class="fa-solid fa-link fa-fw"></span>
+                <span class="fa-solid fa-link fa-fw" aria-hidden="true"></span>
                 <span class="visually-hidden">Permalink</span>
             </a>
         </div>
@@ -371,7 +373,7 @@ toc_icon: book-open
             {% if speaking.slides %}
                 <a href="{{- site.url -}}/assets/slides/{{- speaking.slides -}}.pdf" target="_blank" title="Slides" class="slides btn btn-sm btn-outline-primary">
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
-                    <i class="fa-solid fa-chalkboard fa-fw"></i>
+                    <i class="fa-solid fa-chalkboard fa-fw" aria-hidden="true"></i>
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
                     <span class="visually-hidden">Link to slides</span>
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
@@ -379,14 +381,14 @@ toc_icon: book-open
             {% else %}
                 <div class="slides btn btn-sm missing" aria-hidden="true" title="No slides">
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
-                    <i class="fa-solid fa-chalkboard fa-fw"></i>
+                    <i class="fa-solid fa-chalkboard fa-fw" aria-hidden="true"></i>
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
                 </div>
             {% endif %}
             {% if speaking.interactive-material %}
-                <a href="{%- if speaking.interactive-material contains 'https://' or speaking.interactive-material contains 'www.' -%}{{- speaking.interactive-material -}}{%- else -%}{{- site.url -}}/assets/interactives/{{- speaking.interactive-material -}}{%- endif -%}" target="_blank" title="Interactive material" class="interactive-material btn btn-sm btn-outline-primary">
+                <a href="{%- if speaking.interactive-material contains 'https://' or speaking.interactive-material contains 'www.' -%}{{- speaking.interactive-material -}}{%- else -%}{{- site.url -}}/assets/interactives/{{- speaking.interactive-material -}}/{%- endif -%}" target="_blank" title="Interactive material" class="interactive-material btn btn-sm btn-outline-primary">
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
-                    <i class="fa-solid fa-chalkboard-user fa-fw"></i>
+                    <i class="fa-solid fa-chalkboard-user fa-fw" aria-hidden="true"></i>
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
                     <span class="visually-hidden">Link to interactive material</span>
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
@@ -394,14 +396,14 @@ toc_icon: book-open
             {% else %}
                 <div class="interactive-material btn btn-sm missing" aria-hidden="true" title="No interactive material">
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
-                    <i class="fa-solid fa-chalkboard-user fa-fw"></i>
+                    <i class="fa-solid fa-chalkboard-user fa-fw" aria-hidden="true"></i>
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
                 </div>
             {% endif %}
             {% if speaking.video %}
                 <a href="{%- if speaking.video contains 'https://' or speaking.video contains 'www.' -%}{{- speaking.video -}}{%- else -%}{{- site.url -}}/assets/videos/{{- speaking.video -}}.pdf{%- endif -%}" target="_blank" title="Video" class="video btn btn-sm btn-outline-primary">
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
-                    <i class="fa-solid fa-video fa-fw"></i>
+                    <i class="fa-solid fa-video fa-fw" aria-hidden="true"></i>
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
                     <span class="visually-hidden">Link to video</span>
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
@@ -409,14 +411,14 @@ toc_icon: book-open
             {% else %}
                 <div class="video btn btn-sm missing" aria-hidden="true" title="No video">
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
-                    <i class="fa-solid fa-video fa-fw"></i>
+                    <i class="fa-solid fa-video fa-fw" aria-hidden="true"></i>
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
                 </div>
             {% endif %}
             {% if speaking.playbill %}
                 <a href="{%- if speaking.playbill contains 'https://' or speaking.playbill contains 'www.' -%}{{- speaking.playbill -}}{%- else -%}{{- site.url -}}/assets/playbills/{{- speaking.playbill -}}.pdf{%- endif -%}" target="_blank" title="Playbill" class="playbill btn btn-sm btn-outline-primary">
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
-                    <i class="fa-solid fa-file-image fa-fw"></i>
+                    <i class="fa-solid fa-file-image fa-fw" aria-hidden="true"></i>
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
                     <span class="visually-hidden">Link to playbill</span>
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
@@ -424,14 +426,14 @@ toc_icon: book-open
             {% else %}
                 <div class="playbill btn btn-sm missing" aria-hidden="true" title="No playbill">
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
-                    <i class="fa-solid fa-file-image fa-fw"></i>
+                    <i class="fa-solid fa-file-image fa-fw" aria-hidden="true"></i>
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
                 </div>
             {% endif %}
             {% if speaking.link %}
                 <a href="{{- speaking.link -}}" target="_blank" title="Link to the event" class="link btn btn-sm btn-outline-primary">
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
-                    <i class="fa-solid fa-link fa-fw"></i>
+                    <i class="fa-solid fa-link fa-fw" aria-hidden="true"></i>
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
                     <span class="visually-hidden">Link to the event</span>
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
@@ -439,7 +441,7 @@ toc_icon: book-open
             {% else %}
                 <div class="playbill btn btn-sm missing" aria-hidden="true" title="No link to the event">
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
-                    <i class="fa-solid fa-link fa-fw"></i>
+                    <i class="fa-solid fa-link fa-fw" aria-hidden="true"></i>
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
                 </div>
             {% endif %}
@@ -475,7 +477,7 @@ toc_icon: book-open
             {%- endif -%}
             </span>
             <a href="#{{- thesis.type -}}_{{- thesis.year -}}" title="Permalink" class="card-link">
-                <span class="fa-solid fa-link fa-fw"></span>
+                <span class="fa-solid fa-link fa-fw" aria-hidden="true"></span>
                 <span class="visually-hidden">Permalink</span>
             </a>
         </div>
@@ -513,7 +515,7 @@ toc_icon: book-open
             {% for award in thesis.awards %}
                 <li class="award">
                     <a href="{%- if award.link contains 'https://' or award.link contains 'www.' -%}{{- award.link -}}{%- else -%}{{- site.url -}}/assets/awards/{{- award.link -}}{%- endif -%}" target="_blank" class="badge rounded-pill pill-award" title="{{- award.alt -}}">
-                        <i class="fa-solid fa-award"></i>
+                        <i class="fa-solid fa-award" aria-hidden="true"></i>
                         <span>{{- award.name -}}</span>
                     </a>
                 </li>
@@ -526,7 +528,7 @@ toc_icon: book-open
             {% if thesis.manuscript %}
                 <a href="{{- site.url -}}/assets/theses/{{- thesis.manuscript -}}.pdf" target="_blank" title="Manuscript" class="manuscript btn btn-sm btn-outline-primary">
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
-                    <i class="fa-solid fa-file-lines fa-fw"></i>
+                    <i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i>
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
                     <span class="visually-hidden">Link to thesis manuscript</span>
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
@@ -534,18 +536,18 @@ toc_icon: book-open
             {% else %}
                 <div class="manuscript btn btn-sm missing" aria-hidden="true" title="No manuscript">
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
-                    <i class="fa-solid fa-file-lines fa-fw"></i>
+                    <i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i>
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
                 </div>
             {% endif %}
             {% if thesis.repository %}
                 <a href="{{- thesis.repository -}}" target="_blank" title="Repository" class="repository btn btn-sm btn-outline-primary">
                 {%- if thesis.repository contains 'github' -%}
-                    <i class="fa-brands fa-github fa-fw"></i>
+                    <i class="fa-brands fa-github fa-fw" aria-hidden="true"></i>
                 {%- elsif thesis.repository contains 'gitlab' -%}
-                    <i class="fa-brands fa-gitlab fa-fw"></i>
+                    <i class="fa-brands fa-gitlab fa-fw" aria-hidden="true"></i>
                 {%- else -%}
-                    <i class="fa-brands fa-git-alt fa-fw"></i>
+                    <i class="fa-brands fa-git-alt fa-fw" aria-hidden="true"></i>
                 {%- endif -%}
                     <span class="visually-hidden">Link to repository</span>
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
@@ -553,14 +555,14 @@ toc_icon: book-open
             {% else %}
                 <div class="repository btn btn-sm missing" aria-hidden="true" title="No repository">
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
-                    <i class="fa-solid fa-code-branch fa-fw"></i>
+                    <i class="fa-solid fa-code-branch fa-fw" aria-hidden="true"></i>
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
                 </div>
             {% endif %}
             {% if thesis.slides %}
                 <a href="{{- site.url -}}/assets/slides/{{- thesis.slides -}}.pdf" target="_blank" title="Slides" class="slides btn btn-sm btn-outline-primary">
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
-                    <i class="fa-solid fa-chalkboard fa-fw"></i>
+                    <i class="fa-solid fa-chalkboard fa-fw" aria-hidden="true"></i>
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
                     <span class="visually-hidden">Link to slides</span>
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
@@ -568,7 +570,7 @@ toc_icon: book-open
             {% else %}
                 <div class="slides btn btn-sm missing" aria-hidden="true" title="No slides">
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
-                    <i class="fa-solid fa-chalkboard fa-fw"></i>
+                    <i class="fa-solid fa-chalkboard fa-fw" aria-hidden="true"></i>
                 {%- comment -%} Remove unwanted whitespace {%- endcomment -%}
                 </div>
             {% endif %}
