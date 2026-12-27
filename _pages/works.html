@@ -26,7 +26,7 @@ toc_icon: book-open
 
 <h2 id="publications" class="section-title"><span class="section-icon"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></span>&nbsp;Publications</h2>
 
-<ul id="publications-list" class="list-unstyled">
+<ul id="publications-list" class="list-unstyled timeline">
 {%- for publication in site.data.publications -%}
     <li id="{{- publication.key -}}" class="publication card entry">
         <div class="info card-header">
@@ -311,7 +311,7 @@ toc_icon: book-open
 
 <h2 id="speakings" class="section-title"><span class="section-icon"><i class="fa-solid fa-person-chalkboard fa-fw" aria-hidden="true"></i></span>&nbsp;Speakings</h2>
 
-<ul id="speakings-list" class="list-unstyled">
+<ul id="speakings-list" class="list-unstyled timeline">
 {%- for speaking in site.data.speakings -%}
     <li id="{{- speaking.key -}}" class="speaking card entry">
         <div class="info card-header">
@@ -452,7 +452,7 @@ toc_icon: book-open
 
 <h2 id="theses" class="section-title"><span class="section-icon"><i class="fa-solid fa-user-graduate fa-fw" aria-hidden="true"></i></span>&nbsp;Theses</h2>
 
-<ul id="theses-list" class="list-unstyled">
+<ul id="theses-list" class="list-unstyled timeline">
 {%- for thesis in site.data.theses -%}
     <li id="{{- thesis.type -}}_{{- thesis.year -}}" class="thesis card entry">
         <div class="info card-header">
