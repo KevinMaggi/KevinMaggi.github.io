@@ -1,10 +1,11 @@
 ---
-title: Home
+title: About me
 permalink: /
 
 layout: splash
+classes: page-home
 
-excerpt: "Welcome!"
+description: "Kevin Maggi, software developer with an academic background."
 header:
   overlay_color: "#5e616c"
   overlay_image: assets/images/headers/home.webp
@@ -23,6 +24,10 @@ toc_icon:
 
 <div id="sign"><span id="name">Kevin Maggi</span>, M.Sc.</div>
 
+<p id="intro">
+    {{- site.data.about-me.intro -}}
+</p>
+
 <div id="abstract">
     <div id="last-title" class="card">
     {%- assign title = site.data.titles[0] -%}
@@ -39,7 +44,7 @@ toc_icon:
                 {%- when "master" -%}
                     2<sup>nd</sup> Cycle (Master's) Degree
                 {%- when "bechelor" -%}
-                    1<sup>st</sup> Cycle (Bechelor's) Degree
+                    1<sup>st</sup> Cycle (Bachelor's) Degree
                 {%- when "high-school" -%}
                     High-School Diploma
                 {%- else -%}
@@ -82,8 +87,9 @@ toc_icon:
             {%- endif -%}
                     <span class="organization">{{ position.institution.name }}
                 {%- if position.institution.acronym -%}
-                    &#32;({{- position.institution.acronym -}})</span>
+                    &#32;({{- position.institution.acronym -}})
                 {%- endif -%}
+                    </span>
             {%- if position.institution.url -%}
                 </a>
             {%- endif -%}
@@ -114,8 +120,9 @@ toc_icon:
             {%- endif -%}
                     <span class="organization">{{ job.institution.name }}
                 {%- if job.institution.acronym -%}
-                    &#32;({{- job.institution.acronym -}})</span>
+                    &#32;({{- job.institution.acronym -}})
                 {%- endif -%}
+                    </span>
             {%- if job.institution.url -%}
                 </a>
             {%- endif -%}

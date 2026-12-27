@@ -1,4 +1,5 @@
 # cv:
+# intro: (home page introduction)
 # about:
 # languages:
 #   - language: 
@@ -19,6 +20,10 @@
 cv: cv-en
 about: |-
   Computer Engineering graduate with a strong interest in Software Engineering and Software Architecture. After a period in academic research, I now work as a software developer, taking part in the analysis, design and development of custom applications and integration solutions. I like to understand a problem thoroughly before solving it, and to build software that stays clear and maintainable over time. Constantly driven by curiosity and enthusiasm to find innovative solutions to problems (even those that no one has noticed yet).
+intro: |-
+  I am a software developer with an academic background in computer engineering.
+  I enjoy bringing the rigour of research into everyday development, with an eye for software that is well designed and built to last.
+  Here you can find my studies, my work experience and my publications.
 motto: |-
   First know how to do, then do, then, if necessary, let others know
 languages:
