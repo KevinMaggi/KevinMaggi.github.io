@@ -1,0 +1,10 @@
+---
+# Replaces the robots.txt of jekyll-sitemap, which only names the sitemap.
+# Pages kept out of search engines are not disallowed here: crawlers have to read them to see their noindex.
+layout: null
+sitemap: false
+---
+User-agent: *
+Allow: /
+
+Sitemap: {{ "/sitemap.xml" | absolute_url }}

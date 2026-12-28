@@ -63,7 +63,8 @@ A local copy silently hides upstream changes. After upgrading the theme, three-w
 ## SEO
 
 - Every indexed page has its own `title` and `description` (front matter; about 50 to 160 characters). The `description` is for search engines, the `excerpt` is what the page shows.
-- Share preview: `header.og_image`, a JPEG up to 1200px wide in `assets/images/social/` (some networks don't show WebP).
+- Share preview: `header.og_image`, a 1200×630 JPEG in `assets/images/social/` (some networks don't show WebP; `head/custom.html` states that size), described by `header.og_image_alt`.
+- `robots.txt` is ours. The deploy workflow dates the PDFs by their last commit, for the sitemap's `lastmod`.
 - A page that must not be indexed has `robots: noindex` and `sitemap: false`.
 - Structured data of the home page: `_includes/structured-data.html`, built from `_data/`. Profile links come from `author.links` and `profiles` in `_config.yml`. The theme also prints a short `Person` block (name and address); leave `social` unset so it doesn't repeat the profiles.
 - Internal links use the final address (`/cv/`, with the slash), external ones include `https://`. Check for broken links.

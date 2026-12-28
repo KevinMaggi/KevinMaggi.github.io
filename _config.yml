@@ -110,11 +110,10 @@ lunr:
 # SEO
 google_site_verification: "XVhYrKU7U1abnGGG4fziAk9aictckREE9F3ajHeEYlA"
 bing_site_verification: "3EA7B155211A0F10071160AF3C6BAEC5"
-twitter: # TODO
+twitter:
   username: "MaKev97"
-facebook: # TODO
-  username: "MaKev97"
-og_image: "/assets/images/masthead_logo.png" # TODO
+# Share image of the pages without their own (header.og_image)
+og_image: "/assets/images/social/home.jpg"
 # Other profiles of the same person, for the structured data of the home page (with author.links).
 # The theme's "social" setting is left out: its block would only repeat these.
 profiles:

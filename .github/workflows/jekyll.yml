@@ -33,6 +33,15 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0 # the whole history, for the dates of the sitemap
+          filter: blob:none # but not the old versions of the files
+      - name: Date the PDFs by their last commit
+        # jekyll-sitemap takes <lastmod> from the file time, which after a checkout is the time of the build
+        run: |
+          git ls-files -z -- '*.pdf' | while IFS= read -r -d '' file; do
+            touch -d "@$(git log -1 --format=%ct -- "$file")" "$file"
+          done
       - name: Setup Ruby
         uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
         with:
