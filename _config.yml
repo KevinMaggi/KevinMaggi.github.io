@@ -53,7 +53,7 @@ plugins:
 #   - vendor/ruby/
 
 include: ["_pages"]
-exclude: ["CLAUDE.md"] # notes for Claude Code, not part of the website
+exclude: ["CLAUDE.md", "tools"] # notes for Claude Code and development scripts, not part of the website
 
 # Stylesheets from the CDN (the service worker saves them for offline use).
 # Always exact versions, never "latest".

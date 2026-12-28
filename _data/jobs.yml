@@ -54,6 +54,7 @@
     - TypeScript
     - Apache Camel
     - Liquibase
+    - Maven
     - Quarkus
     - Spring Boot
     - MongoDB

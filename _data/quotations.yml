@@ -1,0 +1,816 @@
+# Quotations data model
+#
+# Only `id`, `type` and `quote` are required: omit any other key that does not apply.
+#
+# Attribution, in `speaker.name`:
+# - documented in the author's own work or in an official record: the name alone
+# - credited with good reason, without an official source: "Name (attributed)"
+# - otherwise: "Anonymous", with the possible authors in `attribution`
+# - films and fiction: the character who says it, with the film or the book in `work`
+# - a lesser-known person's version of a famous person's saying: the original, by its author
+#
+# Sources, in `links`: quotation archives, official sources, Quote Investigator and similar.
+# No articles or blogs.
+#
+# - id: forrest-chocolates         # unique slug, kebab-case
+#   type: movie                    # quote | movie | book | proverb | maxim | song | speech ...
+#   quote: |-
+#     "Life was like a box of chocolates..."
+#   lang: en                       # language of `quote`
+#   translation: |-                # translation, if `lang` differs from the site language
+#                                  # shown large, with `quote` below it in a smaller size
+#     "La vita è come una scatola di cioccolatini..."
+#   preamble:                      # introductory sentence shown above the quote
+#   context: |-                    # general context, free text
+#   attribution: |-                # doubts about the author: who else it is credited to, what evidence exists
+#     "Often attributed to ..., without evidence."
+#   links:                         # further reading, as many as you want
+#     - { label: Scene on YouTube, url: https://... }
+#     
+#   speaker:                       # who says it
+#     name: Forrest Gump
+#     role:                        # "character", "philosopher", "grandmother"...
+#     image:                       # file name without extension, in assets/images/quotations; if missing, a generic portrait (its own for Anonymous)
+#
+#   origin:                        # for proverbs and folk sayings
+#     culture:
+#     region:
+#     language:
+#
+#   occasion:                      # under which circumstances
+#     what:                        # speech, interview, scene, letter, hearing, broadcast ...
+#     topic:                       # talking about what
+#     date:                        # even just the year
+#     place:
+#
+#   work:                          # where it is taken from
+#     kind: movie                  # movie | book | song | speech | interview | hearing ...
+#     title: Forrest Gump
+#     year: 1994
+#     creators:                    # shown beside the title; for a film, the director only
+#       - { name: Robert Zemeckis, role: director }
+#     location:                    # "ch. 3", "p. 42", "01:12:30"
+#
+
+- id: jobs-stay-hungry
+  type: speech
+  quote: |-
+    "Stay hungry. Stay foolish."
+  lang: en
+  context: |-
+    The closing words of the address. Jobs was quoting the farewell message on the back cover of the final issue of The Whole Earth Catalog.
+  speaker:
+    name: Steve Jobs
+    role: co-founder of Apple
+    image: steve_jobs
+  occasion:
+    what: Commencement address
+    place: Stanford University
+    date: 2005
+  work:
+    kind: speech
+    title: "You've Got to Find What You Love"
+    year: 2005
+  links:
+    - { label: "Text (Stanford Report)", url: "https://news.stanford.edu/stories/2005/06/youve-got-find-love-jobs-says" }
+    - { label: "Video (Stanford, YouTube)", url: "https://www.youtube.com/watch?v=UF8uR6Z6KLc" }
+
+- id: bleicher-lazy-man
+  type: quote
+  quote: |-
+    "[...] if you get a tough job, one that is hard, and you haven't got a way to make it easy, put a lazy man on it, and after 10 days he will have an easy way to do it [...]"
+  lang: en
+  context: |-
+    Answering a senator's question, Bleicher, president of Chrysler's DeSoto division, was explaining what had been taught to the division's foremen.
+  speaker:
+    name: Clarence Bleicher
+    role: Chrysler Corporation executive
+    image: clarence_bleicher
+  occasion:
+    what: Congressional hearing
+    place: U.S. Senate
+    date: 1947
+  work:
+    kind: hearing
+    title: U.S. Congress, Hearings Before the Committee on Labor and Public Welfare
+    year: 1947
+  links:
+    - { label: Quote Investigator, url: https://quoteinvestigator.com/2014/02/26/lazy-job/ }
+
+- id: imitation-game-nobody-imagines
+  type: movie
+  quote: |-
+    "Sometimes it's the people no one imagines anything of who do the things that no one can imagine."
+  lang: en
+  context: |-
+    Christopher says it to the young Alan Turing, who is being bullied at school; Turing and Joan Clarke repeat it later in the film.
+  speaker:
+    name: Christopher Morcom
+    role: character
+  work:
+    kind: movie
+    title: The Imitation Game
+    year: 2014
+    creators:
+      - { name: Morten Tyldum, role: director }
+
+- id: brannan-swap-ideas
+  type: quote
+  quote: |-
+    "[...] if you have an apple and I have an apple, and we swap apples — we each end up with only one apple. But if you and I have an idea and we swap ideas — we each end up with two ideas."
+  lang: en
+  context: |-
+    Brannan was defending the sharing of American know-how with other countries, which is not lost by being passed on.
+  speaker:
+    name: Charles F. Brannan
+    role: U.S. Secretary of Agriculture
+    image: charles_brannan
+  occasion:
+    what: Broadcast over NBC
+    date: 1949
+  work:
+    kind: broadcast
+    title: "The United States in World Affairs"
+    year: 1949
+  links:
+    - { label: Quote Investigator, url: https://quoteinvestigator.com/2011/12/13/swap-ideas/ }
+
+- id: shaw-unreasonable-man
+  type: maxim
+  quote: |-
+    "The reasonable man adapts himself to the world: the unreasonable one persists in trying to adapt the world to himself. Therefore all progress depends on the unreasonable man."
+  lang: en
+  context: |-
+    One of the maxims appended to the play Man and Superman, where they are presented as the work of the character John Tanner.
+  speaker:
+    name: George Bernard Shaw
+    role: writer and playwright
+    image: george_bernard_shaw
+  work:
+    kind: book
+    title: Maxims for Revolutionists
+    year: 1903
+
+- id: fermi-measurement-discovery
+  type: quote
+  quote: |-
+    "There are two possible outcomes: if the result confirms the hypothesis, then you've made a measurement. If the result is contrary to the hypothesis, then you've made a discovery."
+  lang: en
+  attribution: |-
+    No original source has been found. The sentence is credited to Fermi, without a reference, in books such as Nuclear Principles in Engineering by Tatjana Jevremovic (2005).
+  speaker:
+    name: "Enrico Fermi (attributed)"
+    role: physicist
+    image: enrico_fermi
+  links:
+    - { label: "Book quoting it (Internet Archive)", url: "https://archive.org/details/nuclearprinciple0000jevr" }
+
+- id: hack-religion-morality
+  type: quote
+  quote: |-
+    "Non è necessario avere una religione per avere una morale. Perché se non si riesce a distinguere il bene dal male, quella che manca è la sensibilità, non la religione."
+  lang: it
+  translation: |-
+    "You do not need a religion to have morals. If you cannot tell right from wrong, what you lack is sensitivity, not religion."
+  attribution: |-
+    Usually credited to Hack; no original source has been found.
+  speaker:
+    name: "Margherita Hack (attributed)"
+    role: astrophysicist
+    image: margherita_hack
+
+- id: rowling-fail-by-default
+  type: speech
+  quote: |-
+    "It is impossible to live without failing at something, unless you live so cautiously that you might as well not have lived at all – in which case, you fail by default."
+  lang: en
+  context: |-
+    Said to the graduates while speaking about the benefits of failure.
+  speaker:
+    name: J.K. Rowling
+    role: writer
+    image: jk_rowling
+  occasion:
+    what: Commencement address
+    place: Harvard University
+    date: 2008
+  work:
+    kind: speech
+    title: The Fringe Benefits of Failure, and the Importance of Imagination
+    year: 2008
+  links:
+    - { label: "Text (Harvard Gazette)", url: "https://news.harvard.edu/gazette/story/2008/06/text-of-j-k-rowling-speech/" }
+
+- id: stern-airplane-parachute
+  type: quote
+  quote: |-
+    "Both optimists and pessimists contribute to our society. The optimist invents the airplane and the pessimist the parachute."
+  lang: en
+  attribution: |-
+    Credited to Stern in a newspaper column of 1967. Often attributed to George Bernard Shaw, without evidence. An earlier form of the idea, by W. H. H. MacKellar, appeared in The Rotarian in 1939.
+  speaker:
+    name: "Gil Stern (attributed)"
+    role: humorist
+    image: gil_stern
+  work:
+    kind: newspaper
+    title: Chicago Tribune
+    year: 1967
+    location: column "A Line o' Type or Two"
+  links:
+    - { label: Quote Investigator, url: "https://quoteinvestigator.com/2021/05/27/parachute/" }
+
+- id: tyson-limitless-starlight
+  type: quote
+  quote: |-
+    "Aliens might be surprised to learn that in a cosmos w/ limitless starlight, humans kill for energy sources buried in the sand."
+  lang: en
+  speaker:
+    name: "Neil deGrasse Tyson"
+    role: astrophysicist
+    image: neil_degrasse_tyson
+  occasion:
+    what: "Post on Twitter"
+    date: 2013
+  links:
+    - { label: "Post (X)", url: "https://x.com/neiltyson/status/293189831507460096" }
+
+- id: hawking-cross-the-road
+  type: book
+  quote: |-
+    "I have noticed that even people who claim that everything is predestined and that we can do nothing to change it look before they cross the road."
+  lang: en
+  context: |-
+    Hawking was asking whether everything, human choices included, is determined by the laws of physics.
+  speaker:
+    name: Stephen Hawking
+    role: theoretical physicist
+    image: stephen_hawking
+  occasion:
+    what: Lecture
+    place: University of Cambridge
+    date: 1990
+  work:
+    kind: book
+    title: Black Holes and Baby Universes and Other Essays
+    year: 1993
+    location: essay "Is Everything Determined?"
+  links:
+    - { label: "Book (Internet Archive)", url: "https://archive.org/details/blackholesbabyun00hawk" }
+
+- id: sagan-astonishing-book
+  type: documentary
+  quote: |-
+    "What an astonishing thing a book is. It's a flat object made from a tree with flexible parts on which are imprinted lots of funny dark squiggles. But one glance at it and you're inside the mind of another person, maybe somebody dead for thousands of years. Across the millennia, an author is speaking clearly and silently inside your head, directly to you. Writing is perhaps the greatest of human inventions, binding together people who never knew each other, citizens of distant epochs. Books break the shackles of time. A book is proof that humans are capable of working magic."
+  lang: en
+  context: |-
+    Said while explaining how humanity came to store knowledge outside the body, in books and libraries.
+  speaker:
+    name: Carl Sagan
+    role: astronomer
+    image: carl_sagan
+  work:
+    kind: TV series
+    title: "Cosmos: A Personal Voyage"
+    year: 1980
+    location: episode 11, "The Persistence of Memory"
+
+- id: dawkins-just-a-theory
+  type: quote
+  quote: |-
+    "Evolution is just a theory? Well, so is gravity, and I don't see people jumping out of buildings."
+  lang: en
+  attribution: |-
+    Possible author: Richard Dawkins, to whom it is often credited. No original source has been found.
+  speaker:
+    name: "Anonymous"
+
+- id: aristotle-study-humble
+  type: quote
+  quote: |-
+    "The more a man studies, the humbler he becomes, because while he learns he discovers the immensity of his ignorance."
+  lang: en
+  attribution: |-
+    Possible author: Aristotle, to whom it is often credited. No original source has been found.
+  speaker:
+    name: "Anonymous"
+
+- id: slosson-lecturing
+  type: quote
+  quote: |-
+    "Lecturing is that mysterious process by means of which the contents of the note-book of the professor are transferred through the instrument of the fountain pen to the note-book of the student without passing through the mind of either."
+  lang: en
+  attribution: |-
+    Credited to Slosson by Harry Lloyd Miller in 1927. The sentence has not been found in Slosson's own writings, although Great American Universities (1910) makes a similar point.
+  speaker:
+    name: "Edwin E. Slosson (attributed)"
+    role: chemist and science editor
+    image: edwin_slosson
+  work:
+    kind: book
+    title: Creative Learning and Teaching
+    year: 1927
+    creators:
+      - { name: Harry Lloyd Miller, role: author }
+    location: p. 120
+  links:
+    - { label: Quote Investigator, url: "https://quoteinvestigator.com/2012/08/17/lecture-minds/" }
+
+- id: billings-success-blunders
+  type: maxim
+  quote: |-
+    "Success don't konsist in never making blunders, but in never making the same one the seckond time."
+  lang: en
+  context: |-
+    Josh Billings was the pen name of Henry Wheeler Shaw, who spelled phonetically.
+  attribution: |-
+    Often attributed to George Bernard Shaw.
+  speaker:
+    name: "Josh Billings"
+    role: "humorist"
+    image: josh_billings
+  work:
+    kind: "newspaper"
+    title: "The Daily State Journal"
+    year: 1872
+  links:
+    - { label: "Quote Investigator", url: "https://quoteinvestigator.com/2019/03/29/blunder/" }
+
+- id: einstein-broken-mirror
+  type: quote
+  quote: |-
+    "Everything is relative. Take a man over a hundred years old who breaks a mirror: he will be delighted to know that he still has seven years of bad luck ahead of him."
+  lang: en
+  attribution: |-
+    Possible author: Albert Einstein, to whom it is often credited. No original source has been found.
+  speaker:
+    name: "Anonymous"
+
+- id: einstein-two-infinities
+  type: quote
+  quote: |-
+    "Two things are infinite: the universe and human stupidity; and I'm not sure about the universe!"
+  lang: en
+  attribution: |-
+    Possible author: Albert Einstein, as reported by the psychotherapist Frederick S. Perls, who gave it in differing forms. There is no direct evidence from Einstein.
+  speaker:
+    name: "Anonymous"
+  links:
+    - { label: "Quote Investigator", url: "https://quoteinvestigator.com/2010/05/04/universe-einstein/" }
+
+- id: cannot-be-done
+  type: maxim
+  quote: |-
+    "People who say it cannot be done should not interrupt those who are doing it."
+  lang: en
+  attribution: |-
+    It evolved from a remark in the magazine Puck (1902). Often attributed to Confucius or George Bernard Shaw, without evidence.
+  speaker:
+    name: "Anonymous"
+  links:
+    - { label: "Quote Investigator", url: "https://quoteinvestigator.com/2015/01/26/doing/" }
+
+- id: einstein-fish-tree
+  type: quote
+  quote: |-
+    "Everybody is a genius. But if you judge a fish by its ability to climb a tree, it will live its whole life believing that it is stupid."
+  lang: en
+  attribution: |-
+    Often attributed to Albert Einstein, without evidence: the earliest close match, in a book by Matthew Kelly (2004), already credits him. The author is unknown.
+  speaker:
+    name: "Anonymous"
+  links:
+    - { label: "Quote Investigator", url: "https://quoteinvestigator.com/2013/04/06/fish-climb/" }
+
+- id: einstein-crisis
+  type: quote
+  quote: |-
+    "Creativity is born of anguish, as day is born of the dark night. It is in crisis that inventiveness, discoveries and great strategies arise. Whoever overcomes the crisis overcomes himself without being overcome. Whoever blames the crisis for his failures and hardships does violence to his own talent and respects problems more than solutions. The true crisis is the crisis of incompetence. The trouble with people and countries is their laziness in finding ways out and solutions."
+  lang: en
+  attribution: |-
+    Often attributed to Albert Einstein, but it is not found among his documented writings. No other author is known.
+  speaker:
+    name: "Anonymous"
+
+- id: mandela-winner-dreamer
+  type: quote
+  quote: |-
+    "A winner is a dreamer who never gives up."
+  lang: en
+  attribution: |-
+    Possible author: Nelson Mandela, to whom it is often credited. No original source has been found.
+  speaker:
+    name: "Anonymous"
+
+- id: mandela-difference
+  type: speech
+  quote: |-
+    "What counts in life is not the mere fact that we have lived. It is what difference we have made to the lives of others that will determine the significance of the life we lead."
+  lang: en
+  context: |-
+    Mandela was paying tribute to Walter Sisulu, a companion in the struggle against apartheid, on Sisulu's 90th birthday.
+  speaker:
+    name: "Nelson Mandela"
+    role: "President of South Africa"
+    image: nelson_mandela
+  work:
+    kind: "speech"
+    title: "Address at the 90th birthday celebration of Walter Sisulu"
+    year: 2002
+  links:
+    - { label: "Text (mandela.gov.za)", url: "http://www.mandela.gov.za/mandela_speeches/2002/020518_sisulu.htm" }
+
+- id: spielberg-bookmark
+  type: quote
+  quote: |-
+    "Why pay a dollar for a bookmark? Why not use the dollar for a bookmark?"
+  lang: en
+  attribution: |-
+    Possible authors: the film director Steven Spielberg or the comedian Fred Stoller. No original source has been found.
+  speaker:
+    name: "Anonymous"
+
+- id: gandhi-change-ourselves
+  type: quote
+  quote: |-
+    "If we could change ourselves, the tendencies in the world would also change. As a man changes his own nature, so does the attitude of the world change towards him. [...] We need not wait to see what others do."
+  lang: en
+  context: |-
+    From an article on snake-bite, written in Gujarati. The idea is often condensed as "be the change you wish to see in the world", words that have not been found in Gandhi's writings.
+  speaker:
+    name: "Mahatma Gandhi"
+    role: "leader of the Indian independence movement"
+    image: mahatma_gandhi
+  work:
+    kind: "newspaper"
+    title: "Indian Opinion"
+    year: 1913
+    location: "article \"General Knowledge about Health\""
+  links:
+    - { label: "Quote Investigator", url: "https://quoteinvestigator.com/2017/10/23/be-change/" }
+
+- id: horace-carpe-diem
+  type: poem
+  quote: |-
+    "[...] carpe diem, quam minimum credula postero."
+  lang: la
+  translation: |-
+    "[...] seize the day, trusting as little as possible in tomorrow."
+  context: |-
+    From the ode to Leuconoë, in which the poet advises against trying to learn how long one will live.
+  speaker:
+    name: "Horace"
+    role: "poet"
+    image: horace
+  work:
+    kind: "poem"
+    title: "Odes"
+    year: "23 BC"
+    location: "book I, ode 11"
+  links:
+    - { label: "Latin text (Perseus Digital Library)", url: "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0024:book=1:poem=11" }
+
+- id: terence-reluctance
+  type: quote
+  quote: |-
+    "Nullast tam facilis res quin difficilis siet, quam invitus facias."
+  lang: la
+  translation: |-
+    "There is nothing so easy but that it becomes difficult when you do it with reluctance."
+  context: |-
+    Clitipho opens a scene by complaining of having been sent on an unwelcome walk.
+  speaker:
+    name: "Clitipho"
+    role: "character"
+  work:
+    kind: "play"
+    title: "Heauton Timorumenos"
+    year: "163 BC"
+    creators:
+      - { name: Terence, role: playwright }
+    location: "lines 805-806"
+  links:
+    - { label: "Latin text (Perseus Digital Library)", url: "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0089:tln+line=805" }
+
+- id: joceline-confess-ignorance
+  type: book
+  quote: |-
+    "[...] bee lesse ashamed to confesse thy ignorance, than by holding a foolish argument, to betray it."
+  lang: en
+  context: |-
+    Advice written for the child Joceline was expecting, in case Joceline did not survive the birth. The book was published after Joceline's death.
+  speaker:
+    name: "Elizabeth Joceline"
+    role: "writer"
+    image: elizabeth_joceline
+  work:
+    kind: "book"
+    title: "The Mothers Legacie to Her Vnborne Childe"
+    year: 1624
+  links:
+    - { label: "Book, 1871 edition (Internet Archive)", url: "https://archive.org/details/motherslegacieto00joce" }
+
+- id: hein-penny-in-the-air
+  type: poem
+  quote: |-
+    "[...] the moment the penny is up in the air, you suddenly know what you're hoping."
+  lang: en
+  context: |-
+    The poem suggests settling a dilemma by tossing a coin: not to obey chance, but to find out what one wishes for.
+  attribution: |-
+    Often attributed to Bob Marley, without evidence.
+  speaker:
+    name: "Piet Hein"
+    role: "poet and scientist"
+    image: piet_hein
+  work:
+    kind: "book"
+    title: "Grooks"
+    year: 1966
+    location: "poem \"A Psychological Tip\""
+  links:
+    - { label: "Book (Internet Archive)", url: "https://archive.org/details/grooks0000piet" }
+
+- id: kafka-sleeping-future
+  type: book
+  quote: |-
+    "[...] laß doch die Zukunft noch schlafen, wie sie es verdient. Wenn man sie nämlich vorzeitig weckt, bekommt man dann eine verschlafene Gegenwart."
+  lang: de
+  translation: |-
+    "[...] let the future go on sleeping, as it deserves. For if you wake it too early, what you get is a sleepy present."
+  context: |-
+    Oskar, a student, says it to his father, who doubts a plan that Oskar has just announced.
+  speaker:
+    name: "Oskar"
+    role: "character"
+  work:
+    kind: "story draft"
+    title: "Die städtische Welt"
+    year: 1911
+    creators:
+      - { name: Franz Kafka, role: author }
+    location: "in the Tagebücher 1910–1923"
+  links:
+    - { label: "German text (Projekt Gutenberg-DE)", url: "https://projekt-gutenberg.org/authors/franz-kafka/books/tagebuecher-19101923/chapter/3/" }
+
+- id: coelho-child-teaches
+  type: book
+  quote: |-
+    "Uma criança sempre pode ensinar três coisas a um adulto: a ficar contente sem motivo, a estar sempre ocupado com alguma coisa, e a saber exigir – com toda força – aquilo que deseja."
+  lang: pt
+  translation: |-
+    "A child can always teach an adult three things: to be happy for no reason, to be always busy with something, and to demand with all their might what they want."
+  context: |-
+    Elijah says this of a boy, while the destroyed city of Akbar is being rebuilt.
+  speaker:
+    name: "Elijah"
+    role: "character"
+  work:
+    kind: "book"
+    title: "O Monte Cinco (The Fifth Mountain)"
+    year: 1996
+    creators:
+      - { name: Paulo Coelho, role: author }
+  links:
+    - { label: "Portuguese edition (Internet Archive)", url: "https://archive.org/details/isbn_9788598559476" }
+
+- id: ashe-champions
+  type: quote
+  quote: |-
+    "Champions are people who want to leave their sport better off than it was when they first started."
+  lang: en
+  context: |-
+    In the interview, Ashe was speaking about what makes a champion out of a winner.
+  speaker:
+    name: "Arthur Ashe"
+    role: "tennis player"
+    image: arthur_ashe
+  occasion:
+    date: 1984
+  work:
+    kind: "interview"
+    title: "Black Champions"
+    year: 1984
+  links:
+    - { label: "Interview (American Archive of Public Broadcasting)", url: "https://americanarchive.org/catalog/cpb-aacip-4c9dc622ae9" }
+
+- id: murakami-storm
+  type: book
+  quote: |-
+    "そしてその砂嵐が終わったとき、どうやってそいつをくぐり抜けて生きのびることができたのか、君にはよく理解できないはずだ。いやほんとうにそいつが去ってしまったのかどうかもたしかじゃないはずだ。でもひとつだけはっきりしていることがある。その嵐から出てきた君は、そこに足を踏みいれたときの君じゃないっていうことだ。"
+  lang: ja
+  translation: |-
+    "And once the storm is over, you won't remember how you made it through, how you managed to survive. You won't even be sure whether the storm is really over. But one thing is certain. When you come out of the storm, you won't be the same person who walked in."
+  context: |-
+    Crow is speaking to Kafka Tamura, who is about to run away from home, and compares fate to a sandstorm.
+  speaker:
+    name: "The boy named Crow"
+    role: "character"
+  work:
+    kind: "book"
+    title: "Kafka on the Shore"
+    year: 2002
+    creators:
+      - { name: Haruki Murakami, role: author }
+  links:
+    - { label: "English edition (Internet Archive)", url: "https://archive.org/details/kafkaonshore0000mura" }
+
+- id: shaw-create-moment
+  type: quote
+  quote: |-
+    "Don't wait for the right opportunity: create it."
+  lang: en
+  attribution: |-
+    Possible author: George Bernard Shaw, to whom it is often credited. No original source has been found.
+  speaker:
+    name: "Anonymous"
+
+- id: ono-dream-together
+  type: quote
+  quote: |-
+    "When we dream alone, it is only a dream; when we dream with others, it is the beginning of reality."
+  lang: en
+  context: |-
+    John Lennon quoted Ono's line in an interview in December 1980.
+  attribution: |-
+    Also attributed to Dom Hélder Câmara and described as an African proverb; no original source has been found for either. The wording here differs slightly from Ono's.
+  speaker:
+    name: "Yoko Ono"
+    role: "artist and musician"
+    image: yoko_ono
+  links:
+    - { label: "Wikiquote", url: "https://en.wikiquote.org/wiki/Yoko_Ono" }
+
+- id: osho-happiness-consequence
+  type: speech
+  quote: |-
+    "Happiness is not a result, it is a consequence. If I tell you that if you love you will be happy, happiness will be a consequence, not a result. If you think that because you want to be happy you must love, nothing will come out of it."
+  lang: en
+  context: |-
+    From a talk on acceptance, explaining why happiness cannot be pursued as a goal.
+  speaker:
+    name: "Osho"
+    role: "spiritual teacher"
+    image: osho
+  work:
+    kind: "talk"
+    title: "The Book of Secrets"
+    location: "talk \"Acceptance\""
+  links:
+    - { label: "Transcript (OSHO)", url: "https://www.osho.com/osho-online-library/osho-talks/acceptance-happiness-transformation-0347af0e-ffe?p=280c5be8aec9320381780dada5c14336" }
+
+- id: rochefoucauld-true-love
+  type: maxim
+  quote: |-
+    "Il est du véritable amour comme de l'apparition des esprits : tout le monde en parle, mais peu de gens en ont vu."
+  lang: fr
+  translation: |-
+    "It is with true love as with the appearance of ghosts: everyone talks about it, but few have seen it."
+  speaker:
+    name: "François de La Rochefoucauld"
+    role: "writer"
+    image: la_rochefoucauld
+  work:
+    kind: "book"
+    title: "Maximes"
+    year: 1665
+    location: "maxim 76"
+  links:
+    - { label: "Book, 1906 edition (Internet Archive)", url: "https://archive.org/details/maximsreflexions00laro" }
+
+- id: rochefoucauld-not-loving-too-much
+  type: maxim
+  quote: |-
+    "N'aimer guère en amour est un moyen assuré pour être aimé."
+  lang: fr
+  translation: |-
+    "Not loving too much in love is a sure means of being loved."
+  context: |-
+    One of the maxims that the author removed from later editions.
+  speaker:
+    name: "François de La Rochefoucauld"
+    role: "writer"
+    image: la_rochefoucauld
+  work:
+    kind: "book"
+    title: "Maximes"
+    year: 1665
+    location: "suppressed maxim 636"
+  links:
+    - { label: "Book, 1868 edition (Wikisource)", url: "https://fr.wikisource.org/wiki/Page:La_Rochefoucauld_-_%C5%92uvres,_Hachette,_t1,_1868.djvu/402" }
+
+- id: roosevelt-beauty-of-dreams
+  type: quote
+  quote: |-
+    "The future belongs to those who believe in the beauty of their dreams."
+  lang: en
+  attribution: |-
+    Possible author: Eleanor Roosevelt, to whom it is often credited without evidence. The earliest instances found are anonymous.
+  speaker:
+    name: "Anonymous"
+  links:
+    - { label: "Quote Investigator", url: "https://quoteinvestigator.com/2018/02/10/beauty-dreams/" }
+
+- id: plutarch-kindling
+  type: maxim
+  quote: |-
+    "Οὐ γὰρ ὡς ἀγγεῖον ὁ νοῦς ἀποπληρώσεως ἀλλ' ὑπεκκαύματος μόνον ὥσπερ ὕλη δεῖται, ὁρμὴν ἐμποιοῦντος εὑρετικὴν καὶ ὄρεξιν ἐπὶ τὴν ἀλήθειαν."
+  lang: grc
+  translation: |-
+    "For the mind does not require filling like a bottle, but rather, like wood, it only requires kindling to create in it an impulse to think independently and an ardent desire for the truth."
+  context: |-
+    Advice to a young man, Nicander, on how to listen to lectures. Often condensed as "the mind is not a vessel to be filled but a fire to be kindled".
+  speaker:
+    name: "Plutarch"
+    role: "philosopher and biographer"
+    image: plutarch
+  work:
+    kind: "essay"
+    title: "On Listening to Lectures (Moralia)"
+    location: "section 48C"
+  links:
+    - { label: "Quote Investigator", url: "https://quoteinvestigator.com/2013/03/28/mind-fire/" }
+
+- id: king-street-sweeper
+  type: speech
+  quote: |-
+    "If it falls to your lot to be a street sweeper, sweep streets like Michelangelo painted pictures. Sweep streets like Beethoven composed music. Sweep streets like Leontyne Price sings before the Metropolitan Opera, and sweep streets like Shakespeare wrote poetry. Sweep streets so well that all the hosts of heaven and earth will have to pause and say, 'Here lived a great street sweeper who swept his job well.'"
+  lang: en
+  context: |-
+    King was urging the students to strive for excellence in whatever they do.
+  speaker:
+    name: "Martin Luther King Jr."
+    role: "minister and civil rights leader"
+    image: martin_luther_king
+  occasion:
+    what: "Speech to students"
+    place: "Barratt Junior High School, Philadelphia"
+    date: 1967
+  work:
+    kind: "speech"
+    title: "What Is Your Life's Blueprint?"
+    year: 1967
+  links:
+    - { label: "Recording (The King Center, YouTube)", url: "https://www.youtube.com/watch?v=kmsAxX84cjQ" }
+
+- id: leonardo-well-spent-day
+  type: quote
+  quote: |-
+    "Sì come una giornata bene spesa dà lieto dormire, così una vita bene usata dà lieto morire."
+  lang: it
+  translation: |-
+    "As a well-spent day brings happy sleep, so a life well used brings happy death."
+  speaker:
+    name: "Leonardo da Vinci"
+    role: "artist and scientist"
+    image: leonardo_da_vinci
+  work:
+    kind: "notebook"
+    title: "Codex Trivulzianus"
+    location: "folio 27r"
+  links:
+    - { label: "Book, 1904 edition (Internet Archive)", url: "https://archive.org/details/gri_33125015154343" }
+
+- id: adorno-showing-weakness
+  type: book
+  quote: |-
+    "Geliebt wirst du einzig, wo du schwach dich zeigen darfst, ohne Stärke zu provozieren."
+  lang: de
+  translation: |-
+    "You are loved, solely where you may show yourself as weak, without provoking strength."
+  context: |-
+    From a book of aphorisms written during the author's exile in the United States.
+  attribution: |-
+    Often attributed to Cesare Pavese.
+  speaker:
+    name: "Theodor W. Adorno"
+    role: "philosopher"
+    image: theodor_adorno
+  work:
+    kind: "book"
+    title: "Minima Moralia"
+    year: 1951
+    location: "aphorism 122"
+  links:
+    - { label: "English translation (marxists.org)", url: "https://www.marxists.org/reference/archive/adorno/1951/mm/ch03.htm" }
+
+- id: saramago-end-of-journey
+  type: book
+  quote: |-
+    "Quando o viajante se sentou na areia da praia e disse: «Não há mais que ver», sabia que não era assim. O fim duma viagem é apenas o começo doutra. É preciso ver o que não foi visto, ver outra vez o que se viu já, ver na Primavera o que se vira no Verão, ver de dia o que se viu de noite, com sol onde primeiramente a chuva caía, ver a seara verde, o fruto maduro, a pedra que mudou de lugar, a sombra que aqui não estava."
+  lang: pt
+  translation: |-
+    "When the traveller sat down on the sand of the beach and said, 'There is nothing more to see', he knew it was not so. The end of one journey is only the beginning of another. One must see what has not been seen, see again what has already been seen, see in spring what was seen in summer, see by day what was seen by night, with sunshine where rain first fell, see the green crops, the ripe fruit, the stone that has moved, the shadow that was not here before."
+  context: |-
+    The closing reflection of the account of a journey that Saramago made across Portugal in 1979 and 1980.
+  speaker:
+    name: "José Saramago"
+    role: "writer"
+    image: jose_saramago
+  work:
+    kind: "book"
+    title: "Viagem a Portugal"
+    year: 1981
+    location: "final chapter"
+  links:
+    - { label: "Passage in English (José Saramago Foundation)", url: "https://www.josesaramago.org/en/book/travel-to-portugal/" }

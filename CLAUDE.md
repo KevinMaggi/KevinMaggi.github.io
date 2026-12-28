@@ -30,6 +30,7 @@ Restart `serve` after editing `_config.yml`. Builds print no warnings: keep it s
 - `assets/css/main.scss` imports the theme, then the partials next to it.
 - `assets/{publications,slides,theses,playbills}`: PDFs, referenced from data by file name without `.pdf`.
 - `assets/interactives/`: a large exported bundle. Don't edit it or precache it.
+- `assets/images/quotations/*.svg`: portraits of the quoted authors, drawn by `tools/portraits/people.py` (not published). Edit the script, not the SVGs.
 
 ## Content conventions
 

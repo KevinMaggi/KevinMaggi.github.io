@@ -240,3 +240,20 @@ toc_icon:
     
     <a href="https://www.researchgate.net/profile/Kevin-Maggi-4" target="_blank" title="My ResearchGate Profile" aria-label="My ResearchGate Profile"><i class="fa-fw fa-brands fa-researchgate" aria-hidden="true"></i></a>
 </div>
+
+<div id="random-quote"></div>
+
+<template id="quote-pool">
+    {%- for q in site.data.quotations -%}
+        {%- include quote-note.html quote=q index=forloop.index0 -%}
+    {%- endfor -%}
+</template>
+
+<script>
+    (function () {
+        const notes = document.getElementById('quote-pool').content.children;
+        if (!notes.length) return;
+        const note = notes[Math.floor(Math.random() * notes.length)];
+        document.getElementById('random-quote').appendChild(note.cloneNode(true));
+    })();
+</script>

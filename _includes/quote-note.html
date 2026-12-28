@@ -1,0 +1,118 @@
+{%- comment -%}
+    One quotation card. Parameters: quote (an entry of _data/quotations.yml), index (picks the note colour)
+{%- endcomment -%}
+
+{%- assign q = include.quote -%}
+{%- assign color = include.index | modulo: 6 | plus: 1 -%}
+{%- assign speaker = q.speaker -%}
+{%- assign work = q.work -%}
+{%- assign occasion = q.occasion -%}
+
+{%- comment -%}
+    A translated quotation is shown in the site language, with the original below it
+{%- endcomment -%}
+{%- assign text = q.quote | strip -%}
+{%- assign text_lang = q.lang -%}
+{%- assign original = nil -%}
+{%- if q.translation -%}
+    {%- assign original = text -%}
+    {%- assign text = q.translation | strip -%}
+    {%- assign text_lang = site.locale | default: "en" | slice: 0, 2 -%}
+{%- endif -%}
+
+{%- comment -%} The page draws its own quotation marks: drop the ones written in the data {%- endcomment -%}
+{%- assign first = text | slice: 0 -%}
+{%- assign last = text | slice: -1 -%}
+{%- if first == '"' and last == '"' -%}
+    {%- assign length = text.size | minus: 2 -%}
+    {%- assign text = text | slice: 1, length -%}
+{%- endif -%}
+{%- if original -%}
+    {%- assign first = original | slice: 0 -%}
+    {%- assign last = original | slice: -1 -%}
+    {%- if first == '"' and last == '"' -%}
+        {%- assign length = original.size | minus: 2 -%}
+        {%- assign original = original | slice: 1, length -%}
+    {%- endif -%}
+{%- endif -%}
+
+{%- comment -%} Show only the occasion details that the work title and year do not already tell {%- endcomment -%}
+{%- assign title_lc = work.title | downcase -%}
+{%- assign details = "" -%}
+{%- if occasion.what -%}
+    {%- assign what_lc = occasion.what | downcase -%}
+    {%- unless title_lc contains what_lc -%}{%- assign details = details | append: "|" | append: occasion.what -%}{%- endunless -%}
+{%- endif -%}
+{%- if occasion.topic -%}{%- assign details = details | append: "|on " | append: occasion.topic -%}{%- endif -%}
+{%- if occasion.place -%}
+    {%- assign place_lc = occasion.place | downcase -%}
+    {%- unless title_lc contains place_lc -%}{%- assign details = details | append: "|" | append: occasion.place -%}{%- endunless -%}
+{%- endif -%}
+{%- if occasion.date and occasion.date != work.year -%}{%- assign details = details | append: "|" | append: occasion.date -%}{%- endif -%}
+{%- assign details = details | split: "|" | where_exp: "d", "d != ''" -%}
+
+{%- comment -%} A doubtful or unknown author is shown differently from a name {%- endcomment -%}
+{%- assign name = speaker.name | remove: " (attributed)" -%}
+{%- assign attributed = false -%}
+{%- if name != speaker.name -%}{%- assign attributed = true -%}{%- endif -%}
+{%- assign unknown = false -%}
+{%- if name == "Anonymous" -%}{%- assign unknown = true -%}{%- endif -%}
+
+<figure class="note note--{{ color }}" id="{{ q.id }}">
+    <div class="note__bubble">
+        <span class="note__type">{{ q.type | escape }}</span>
+        {%- if q.preamble -%}<p class="note__preamble">{{ q.preamble | escape }}</p>{%- endif -%}
+        <blockquote{% if text_lang %} lang="{{ text_lang }}"{% endif %}><p>&ldquo;{{ text | escape | newline_to_br }}&rdquo;</p></blockquote>
+        {%- if original -%}
+            <p class="note__original"><span{% if q.lang %} lang="{{ q.lang }}"{% endif %}>&ldquo;{{ original | escape | newline_to_br }}&rdquo;</span></p>
+        {%- endif -%}
+    </div>
+
+    <figcaption class="note__caption">
+        {%- if speaker.name -%}
+            <div class="note__author">
+                {%- assign avatar = nil -%}
+                {%- if speaker.image -%}
+                    {%- assign avatar = site.static_files | where_exp: "f", "f.path contains '/assets/images/quotations/'" | where: "basename", speaker.image | first -%}
+                {%- endif -%}
+                {%- assign src = "/assets/images/quotations/user.svg" -%}
+                {%- if unknown -%}{%- assign src = "/assets/images/quotations/anonymous.svg" -%}{%- endif -%}
+                {%- if avatar -%}{%- assign src = avatar.path -%}{%- endif -%}
+                <img class="note__avatar" src="{{ src | relative_url }}" alt="" width="48" height="48" loading="lazy">
+                <div>
+                    <span class="note__name{% if unknown %} note__name--unknown{% endif %}">{{ name | escape }}{% if attributed %} <span class="note__attributed">(attributed)</span>{% endif %}</span>
+                    {%- if speaker.role -%}<span class="note__role">{{ speaker.role | escape }}</span>{%- endif -%}
+                </div>
+            </div>
+        {%- endif -%}
+
+        {%- if q.attribution -%}<p class="note__attribution">{{ q.attribution | strip | escape | newline_to_br }}</p>{%- endif -%}
+
+        {%- if work.title -%}
+            <p class="note__work">
+                <span class="note__label">{{ work.kind | escape }}</span>
+                <cite>{{ work.title | escape }}</cite>{% if work.year %} ({{ work.year }}){% endif %}
+                {%- for c in work.creators -%}
+                    {% if forloop.first %}{% if c.role == "director" %} directed{% endif %} by {% else %}, {% endif %}{{ c.name | escape }}
+                {%- endfor -%}
+                {%- if work.location %}, {{ work.location | escape }}{% endif %}
+            </p>
+        {%- endif -%}
+
+        {%- if details.size > 0 -%}<p class="note__meta">{{ details | join: " · " | escape }}</p>{%- endif -%}
+
+        {%- if q.origin -%}
+            <p class="note__meta">Origin: {% if q.origin.culture %}{{ q.origin.culture | escape }} {% endif %}{% if q.origin.region %}{{ q.origin.region | escape }} {% endif %}{% if q.origin.language %}({{ q.origin.language | escape }}){% endif %}</p>
+        {%- endif -%}
+
+        {%- if q.context -%}<p class="note__context">{{ q.context | strip | escape | newline_to_br }}</p>{%- endif -%}
+
+        {%- if q.links -%}
+            <ul class="note__links">
+                {%- for link in q.links -%}
+                    <li><a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label | escape }}</a></li>
+                {%- endfor -%}
+            </ul>
+        {%- endif -%}
+    </figcaption>
+</figure>

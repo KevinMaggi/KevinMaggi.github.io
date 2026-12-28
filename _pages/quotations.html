@@ -2,13 +2,17 @@
 title: Quotations
 permalink: /quotations/
 
-layout: single
-classes: wide
+layout: splash
 
-excerpt: ""
+description: "Quotations, aphorisms and maxims selected by Kevin Maggi."
+excerpt: "Some of my favourite quotations, aphorisms, and maxims"
 header:
   overlay_color: "#5e616c"
-  overlay_image: assets/images/headers/under-construction.webp
+  overlay_image: assets/images/headers/quotations.webp
+  overlay_filter: 0.15
+  image:
+  image_description:
+  og_image: /assets/images/social/quotations.jpg
   caption:
 
 author_profile: false
@@ -17,3 +21,28 @@ toc: false
 toc_label: 
 toc_icon: 
 ---
+
+<div id="quotations">
+{%- for q in site.data.quotations -%}
+    {%- include quote-note.html quote=q index=forloop.index0 -%}
+{%- endfor -%}
+</div>
+
+<script>
+    // a different order at every load; the DOM is reordered, so that reading order matches what is seen
+    (function () {
+        const board = document.getElementById('quotations');
+        const notes = Array.from(board.children);
+        for (let i = notes.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [notes[i], notes[j]] = [notes[j], notes[i]];
+        }
+        notes.forEach((note, i) => {
+            note.className = 'note note--' + (i % 6 + 1); // colours keep cycling by position
+            board.appendChild(note);
+        });
+        // a link to one quotation: go to where it ended up
+        const target = location.hash && document.getElementById(location.hash.slice(1));
+        if (target) window.addEventListener('load', () => target.scrollIntoView({ behavior: 'instant' }));
+    })();
+</script>
