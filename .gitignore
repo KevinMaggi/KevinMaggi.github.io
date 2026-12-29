@@ -7,3 +7,6 @@ _site
 .jekyll-cache
 .jekyll-metadata
 vendor
+
+# encrypted contacts, written by tools/cards/encrypt.rb
+_data/cards.json

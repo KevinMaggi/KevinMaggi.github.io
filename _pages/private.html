@@ -1,0 +1,148 @@
+---
+title: Business cards holder
+permalink: /private/
+
+layout: plain
+
+header:
+  og_image: /assets/images/social/home.jpg
+  og_image_alt: "Hands typing on a laptop keyboard, overlaid with a blue network of connected points"
+
+robots: noindex
+sitemap: false
+search: false
+---
+
+<img class="visit-logo" src="{{ '/assets/images/Logo/icona.svg' | relative_url }}" alt="" width="80" height="80">
+
+<h1 class="visit-title">Business cards holder</h1>
+
+<form id="unlock" class="card visit-unlock">
+    <div class="card-header"><label for="passphrase">Passphrase</label></div>
+    <div class="card-body">
+        <!-- lets password managers save the passphrase -->
+        <input type="text" name="username" value="private" autocomplete="username" hidden>
+        <input type="password" id="passphrase" autocomplete="current-password" required>
+        <button type="submit" class="btn btn-primary">Unlock</button>
+    </div>
+</form>
+<noscript><p class="visit-status">JavaScript is needed to open this page.</p></noscript>
+<p id="unlock-status" class="visit-status" role="status"></p>
+
+<div id="cards" hidden>
+    <div id="abstract" class="visit-cards">
+        {%- assign versions = "general:General:briefcase,detailed:Detailed:address-card,social:Social:share-nodes,full:Full:layer-group" | split: "," %}
+        {%- comment %} what a card can show, as "name:icon:label": keep in step with _includes/card.html {% endcomment %}
+        {%- assign positions = "Positions=job:fa-solid fa-laptop:Current job,official:fa-solid fa-basketball:Basketball table official" %}
+        {%- assign contacts = "Contacts=phone:fa-solid fa-phone:Phone,email:fa-solid fa-envelope:Email,whatsapp:fa-brands fa-whatsapp:WhatsApp,telegram:fa-brands fa-telegram:Telegram" %}
+        {%- assign profiles = "Web profiles=website:fa-solid fa-globe:Website,linkedin:fa-brands fa-linkedin:LinkedIn,facebook:fa-brands fa-facebook:Facebook,twitter:fa-brands fa-x-twitter:X (Twitter),instagram:fa-brands fa-instagram:Instagram" %}
+        {%- assign groups = positions | append: ";" | append: contacts | append: ";" | append: profiles | split: ";" %}
+        {%- for version in versions %}
+        {%- assign id = version | split: ":" | first %}
+        {%- assign label = version | split: ":" | slice: 1 | first %}
+        {%- assign icon = version | split: ":" | last %}
+        {%- assign file = "card-" | append: id | append: ".html" %}
+        {%- assign card = site.pages | where: "name", file | first %}
+        <div class="card" data-card="{{ id }}" data-path="{{ card.url | relative_url }}">
+            <div class="card-header">
+                <span class="card-icon"><i class="fa-solid fa-{{ icon }} fa-fw" aria-hidden="true"></i></span>
+                <span class="label">{{ label }} card:</span>
+                <a class="card-link" title="Open the {{ label | downcase }} card">
+                    <i class="fa-solid fa-circle-arrow-right fa-fw" aria-hidden="true"></i>
+                    <span class="visually-hidden">Open the {{ label | downcase }} card</span>
+                </a>
+            </div>
+            <div class="card-body">
+                {%- case id %}
+                    {%- when "general" %}{% assign shown = "job email website linkedin" | split: " " %}
+                    {%- when "detailed" %}{% assign shown = "job phone email website linkedin" | split: " " %}
+                    {%- when "social" %}{% assign shown = "job official email website linkedin facebook twitter instagram" | split: " " %}
+                    {%- when "full" %}{% assign shown = "job official phone email whatsapp telegram website linkedin facebook twitter instagram" | split: " " %}
+                {%- endcase %}
+                {%- for group in groups %}
+                <ul class="visit-icons visit-{{ group | split: "=" | first | slugify }}" aria-label="{{ group | split: "=" | first }}">
+                    {%- assign items = group | split: "=" | last | split: "," %}
+                    {%- for item in items %}
+                    {%- assign parts = item | split: ":" %}
+                    {%- if shown contains parts[0] %}
+                    <li data-field="{{ parts[0] }}" title="{{ parts[2] }}"><i class="{{ parts[1] }} fa-fw" aria-hidden="true"></i><span class="visually-hidden">{{ parts[2] }}</span></li>
+                    {%- endif %}
+                    {%- endfor %}
+                </ul>
+                {%- endfor %}
+                <button type="button" class="btn btn-outline-secondary" aria-label="Copy the link to the {{ label | downcase }} card">Copy link</button>
+            </div>
+        </div>
+        {%- endfor %}
+    </div>
+</div>
+
+<script>
+(function () {
+    var blob = {{ site.data.cards.hub | jsonify }};
+    var form = document.getElementById('unlock');
+    var status = document.getElementById('unlock-status');
+
+    async function open(passphrase) {
+        var data = Uint8Array.from(atob(blob), function (c) { return c.charCodeAt(0); });
+        var material = await crypto.subtle.importKey('raw', new TextEncoder().encode(passphrase.normalize()), 'PBKDF2', false, ['deriveKey']);
+        var key = await crypto.subtle.deriveKey(
+            { name: 'PBKDF2', hash: 'SHA-256', salt: data.slice(0, 16), iterations: 600000 }, // as in tools/cards/encrypt.rb
+            material, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+        var plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: data.slice(16, 28) }, key, data.slice(28));
+        return JSON.parse(new TextDecoder().decode(plain));
+    }
+
+    function fill(keys) {
+        document.querySelectorAll('[data-card]').forEach(function (item) {
+            var url = location.origin + item.dataset.path + '#' + keys[item.dataset.card];
+            var button = item.querySelector('button');
+            item.querySelector('.card-link').href = url;
+            button.addEventListener('click', function () {
+                navigator.clipboard.writeText(url).then(function () {
+                    status.textContent = 'Link copied.';
+                });
+            });
+        });
+        // no icon for a contact that is not set, and no empty line
+        (keys.unset || []).forEach(function (field) {
+            document.querySelectorAll('[data-field="' + field + '"]').forEach(function (icon) { icon.remove(); });
+        });
+        document.querySelectorAll('.visit-icons').forEach(function (line) {
+            if (!line.children.length) line.remove();
+        });
+        form.hidden = true;
+        document.getElementById('cards').hidden = false;
+    }
+
+    // The first visit is not handled by the service worker yet: ask for the page again, so that it is saved
+    if ('serviceWorker' in navigator && !navigator.serviceWorker.controller) {
+        navigator.serviceWorker.addEventListener('controllerchange', function () {
+            fetch(location.pathname);
+        }, { once: true });
+    }
+
+    form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        if (!blob) {
+            status.textContent = 'The visit cards have not been configured yet.';
+            return;
+        }
+        status.textContent = 'Unlocking…';
+        open(document.getElementById('passphrase').value.trim()).then(function (keys) {
+            status.textContent = '';
+            fill(keys);
+        }).catch(function () {
+            status.textContent = 'Wrong passphrase.';
+        });
+    });
+{%- if jekyll.environment == "development" %}
+
+    // "jekyll serve" only, never part of the published page: no passphrase, with the sample keys of encrypt.rb
+    if (location.host === 'localhost:4000') {
+        fill({{ site.data.cards.sample | jsonify }} || { general: '', detailed: '', social: '', full: '' });
+        status.textContent = 'Unlocked for development.';
+    }
+{%- endif %}
+})();
+</script>

@@ -61,8 +61,10 @@
 <link rel="manifest" href="/site.webmanifest" />
 <meta name="theme-color" content="#1a1a1a" />
 
-{%- comment -%} Accessibility fixes: deferred, so it runs after the theme's scripts {%- endcomment -%}
+{%- comment -%} Accessibility fixes: deferred, so it runs after the theme's scripts, which the plain layout does not load {%- endcomment -%}
+{%- unless page.layout == "plain" %}
 <script defer src="{{ '/assets/js/a11y.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+{%- endunless %}
 
 {%- comment -%} PWA: service worker {%- endcomment -%}
 <script>
@@ -82,7 +84,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 {%- endif %}
-<meta name="twitter:creator" content="@{{ site.twitter.username }}">
+{%- comment %} Large preview on X: the theme only sets it with a Twitter account, which the site does not publish {% endcomment %}
+<meta name="twitter:card" content="summary_large_image">
 {%- if page.url == "/" %}
 {% include structured-data.html %}
 {%- endif %}

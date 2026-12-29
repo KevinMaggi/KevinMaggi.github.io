@@ -23,7 +23,6 @@ email: kevin.maggi@unifi.it
 description: "Kevin Maggi's personal website"
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://KevinMaggi.github.io" # the base hostname & protocol for your site
-twitter_username: MaKev97
 github_username:  KevinMaggi
 
 # Build settings
@@ -110,16 +109,11 @@ lunr:
 # SEO
 google_site_verification: "XVhYrKU7U1abnGGG4fziAk9aictckREE9F3ajHeEYlA"
 bing_site_verification: "3EA7B155211A0F10071160AF3C6BAEC5"
-twitter:
-  username: "MaKev97"
 # Share image of the pages without their own (header.og_image)
 og_image: "/assets/images/social/home.jpg"
 # Other profiles of the same person, for the structured data of the home page (with author.links).
 # The theme's "social" setting is left out: its block would only repeat these.
 profiles:
-  - "https://twitter.com/MaKev97"
-  - "https://www.facebook.com/MaKev97/"
-  - "https://www.instagram.com/makev97/"
   - "https://dblp.org/pid/378/0545.html"
   - "https://dl.acm.org/profile/99661241119"
   - "https://www.scopus.com/authid/detail.uri?authorId=59202467200"

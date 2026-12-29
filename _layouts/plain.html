@@ -1,0 +1,20 @@
+---
+---
+{%- comment -%}
+    A page on its own, for the visit cards and the private page: no menu bar, banner or footer.
+    The theme's scripts are not loaded, as they serve only those; so a11y.js, which needs them, is left out too.
+{%- endcomment -%}
+{%- assign locale = page.locale | default: site.locale -%}
+<!doctype html>
+<html lang="{{ locale | replace: '_', '-' }}" class="no-js">
+  <head>
+    {% include head.html locale=locale %}
+    {% include head/custom.html %}
+  </head>
+
+  <body class="layout--plain">
+    <main id="main" class="page__content plain-page">
+      {{ content }}
+    </main>
+  </body>
+</html>

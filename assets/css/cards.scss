@@ -1,0 +1,245 @@
+/* Visit cards and private page: photo, name and cards as on the home page */
+.plain-page {
+    padding-top: 2em;
+    padding-bottom: 2em;
+
+    /* the home page's photo overlaps its banner: here there is none */
+    #photo {
+        top: 0;
+        margin-top: 0;
+        margin-bottom: 12.5px;
+    }
+
+    #sign {
+        margin: 0 0 5px;
+        font-weight: 400;
+    }
+
+    .visit-logo {
+        display: block;
+        width: clamp(2.5em, calc(100svh - 39em), 6em); /* as large as the height left by the cards allows */
+        height: auto;
+        margin: 0 auto 0.5em;
+    }
+
+    .visit-title {
+        margin: 0 0 0.35em;
+        font-size: 1.4em;
+        text-align: center;
+    }
+}
+
+/* The private page fills one screen without scrolling: its sizes are in em, and the text grows with the
+   height of the window as far as the width allows. The cards take the height that is left. */
+.plain-page:has(#cards) {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 100svh;
+    padding: 0.5em 0.75em;
+    font-size: clamp(16px, min(calc(100svh / 46), calc(100vw / 23)), 24px);
+
+    #unlock-status {
+        margin: 0;
+    }
+
+    .visit-unlock {
+        width: 100%;
+    }
+
+    #cards:not([hidden]) {
+        display: flex;
+        flex: 1 0 auto;
+        flex-direction: column;
+    }
+}
+.page__content .visit-cards {
+    justify-content: center;
+    margin-top: 1.5em;
+
+    > .card {
+        flex: 1 1 260px;
+        max-width: 24em;
+
+        .label {
+            font-style: italic;
+            font-weight: 200;
+            font-size: smaller;
+        }
+
+        .card-link {
+            float: right;
+        }
+
+        /* buttons of different cards in line */
+        > div.card-body {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+
+            .btn {
+                margin: auto 0 0;
+            }
+        }
+    }
+}
+
+.page__content .visit-list {
+    list-style: none;
+    margin: 0;
+
+    li {
+        display: flex;
+        align-items: center;
+        gap: 0.75em;
+        min-height: 44px;
+        margin: 0;
+        overflow-wrap: anywhere;
+    }
+
+    li[hidden] {
+        display: none;
+    }
+
+    i {
+        flex: none;
+        font-size: 1.25em;
+    }
+}
+
+/* what each card of the private page shows: positions, contacts and web profiles, one line each */
+.page__content .visit-icons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-self: stretch; /* the whole width of the card */
+    gap: 0.5em;
+    margin: 0 0 6px;
+    padding: 0;
+    list-style: none;
+    line-height: 1.25;
+
+    li {
+        margin: 0;
+    }
+}
+
+/* their own colour: a position is not a contact */
+.page__content .visit-positions {
+    color: #9a3412;
+}
+
+/* the colour of each network, as in the sidebar */
+.page__content .visit-list,
+.page__content .visit-icons {
+    .fa-linkedin { color: #007bb6; }
+    .fa-whatsapp { color: #128c7e; }
+    .fa-telegram { color: #1c87c9; }
+    .fa-facebook { color: #0866ff; }
+    .fa-instagram { color: #c13584; }
+    .fa-x-twitter { color: #000000; }
+}
+
+.visit-actions,
+.visit-status {
+    text-align: center;
+}
+
+.page__content .visit-actions {
+    margin-top: 1.5em;
+}
+
+.page__content .visit-unlock {
+    max-width: 24em;
+    margin: 0 auto;
+    padding: 0; /* not the theme's grey box around forms */
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: center;
+
+    .card-header {
+        background: #f6f8fa;
+    }
+
+    input {
+        margin-bottom: 1em;
+        border: 1px solid #8c959f; /* visible edge of the field */
+    }
+}
+
+.page__content .visit-unlock[hidden] {
+    display: none;
+}
+
+/* an icon for each card of the private page, in a square like the section icons of the CV */
+.page__content #cards .card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.375em;
+    padding: 0.375em;
+
+    .card-icon {
+        display: inline-flex;
+        flex: none;
+        justify-content: center;
+        align-items: center;
+        width: 1.75em;
+        height: 1.75em;
+        border: 1px solid $border-color;
+        border-radius: 8px;
+        background: #fff;
+    }
+
+    .card-icon i {
+        margin: 0;
+    }
+
+    .card-link {
+        margin-left: auto;
+    }
+}
+
+.page__content #cards .card-body {
+    justify-content: space-evenly;
+    padding: 0.5em;
+}
+
+.page__content #cards .visit-icons {
+    gap: 0.4em;
+    margin-bottom: 0.375em;
+    font-size: clamp(1em, min(calc(100svh / 41), calc(100vw / 20.5)), 1.5em);
+}
+
+/* private page: the button centred, like the icons above it */
+.page__content #cards .visit-cards > .card > div.card-body .btn {
+    align-self: center;
+    margin: 0;
+    padding: 0.125em 0.625em;
+    font-size: 0.875em;
+}
+
+/* private page: general on its own row, detailed and social side by side, full on its own row,
+   all of the same width */
+.page__content #cards .visit-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    flex: 1 0 auto;
+    gap: 0.75em;
+    width: 100%;
+    max-width: 48em;
+    margin: 0.5em auto 0;
+
+    > .card {
+        min-width: 0;
+        max-width: none;
+    }
+
+    > .card:first-child,
+    > .card:last-child {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: calc((100% - 0.75em) / 2); /* one column, centred */
+    }
+}

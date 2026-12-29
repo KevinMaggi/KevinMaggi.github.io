@@ -43,6 +43,13 @@ self.addEventListener('install', (event) => {
     // a CDN that does not answer must not stop the installation
     const cdn = await caches.open(CDN_CACHE);
     await Promise.allSettled(CDN.map(async (url) => (await cdn.match(url)) || cdn.add(url)));
+    // Hidden pages are not listed here, not to advertise them: those already saved on the device are saved again
+    const hidden = [];
+    for (const name of await caches.keys()) {
+      const requests = await (await caches.open(name)).keys();
+      hidden.push(...requests.map((r) => r.url).filter((url) => /\/(card|private)\//.test(new URL(url).pathname)));
+    }
+    await Promise.allSettled(hidden.map((url) => cache.add(new Request(url, { cache: 'reload' }))));
     await self.skipWaiting();
   })());
 });

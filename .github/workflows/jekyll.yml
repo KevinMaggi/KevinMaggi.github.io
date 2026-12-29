@@ -48,6 +48,20 @@ jobs:
           ruby-version: '4.0.10' # exact version, the same as in .ruby-version
           bundler-cache: true # runs 'bundle install' and caches installed gems automatically
           cache-version: 0 # Increment this number if you need to re-download cached gems
+      - name: Encrypt the visit cards
+        run: ruby tools/cards/encrypt.rb
+        env:
+          CARD_EMAIL: ${{ secrets.CARD_EMAIL }}
+          CARD_PHONE: ${{ secrets.CARD_PHONE }}
+          CARD_TELEGRAM: ${{ secrets.CARD_TELEGRAM }}
+          CARD_KEY: ${{ secrets.CARD_KEY }}
+          CARD_DETAILED_KEY: ${{ secrets.CARD_DETAILED_KEY }}
+          CARD_SOCIAL_KEY: ${{ secrets.CARD_SOCIAL_KEY }}
+          CARD_FULL_KEY: ${{ secrets.CARD_FULL_KEY }}
+          CARD_FACEBOOK: ${{ secrets.CARD_FACEBOOK }}
+          CARD_TWITTER: ${{ secrets.CARD_TWITTER }}
+          CARD_INSTAGRAM: ${{ secrets.CARD_INSTAGRAM }}
+          CARD_PASSPHRASE: ${{ secrets.CARD_PASSPHRASE }}
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v6.0.0

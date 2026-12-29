@@ -1,0 +1,159 @@
+{%- comment -%}
+    Visit card. include.version is "general", "detailed" (both for work), "social" or "full" (general purpose:
+    they also show the activity as basketball table official).
+    The contacts are encrypted at build time (tools/cards/encrypt.rb): the key is after the # of the link,
+    which browsers never send to the server. The script is inline so that the saved page works offline.
+{%- endcomment -%}
+{%- assign job = site.data.jobs[0] -%}
+{%- if job.link -%}
+    {%- assign position = site.data[job.link.list][job.link.index] -%}
+    {%- assign job_title = position.position -%}
+    {%- assign employer = position.institution -%}
+{%- else -%}
+    {%- assign job_title = job.positions[0] -%}
+    {%- assign employer = job.institution -%}
+{%- endif -%}
+{%- if include.version == "social" or include.version == "full" -%}
+    {%- assign refereeing = site.data.sport | where: "key", "basketball_refereeing" | first -%}
+    {%- for role in refereeing.roles -%}
+        {%- unless role.to -%}{%- assign official = role -%}{%- endunless -%}
+    {%- endfor -%}
+{%- endif -%}
+{%- assign linkedin = site.author.links | where: "label", "LinkedIn" | first -%}
+<div id="photo">
+    <img src="{{ site.author.avatar | relative_url }}" alt="Photograph of {{ site.author.name | split: " " | first }}" width="250" height="250">
+</div>
+
+<h1 id="sign"><span id="name">{{ site.author.name }}</span>, M.Sc.</h1>
+
+<p id="intro">
+    {{ job_title }} at <a href="{{ employer.url }}">{{ employer.name }}</a>
+    {%- if official %}<br>
+    {{ official.name }} at <a href="{{ official.at.url }}">{{ official.at.name }}</a> ({{ official.at.acronym }})
+    {%- endif %}
+</p>
+
+<p id="card-status" class="visit-status" role="status">Loading contacts…</p>
+<noscript><p class="visit-status">JavaScript is needed to show the contacts.</p></noscript>
+
+<div id="card-contacts" hidden>
+    <div id="abstract" class="visit-cards">
+        <div class="card" id="card-touch">
+            <div class="card-header"><span class="label">Get in touch:</span></div>
+            <ul class="card-body visit-list">
+                <li data-field="phone" hidden><i class="fas fa-fw fa-phone" aria-hidden="true"></i> <a></a></li>
+                <li data-field="email" hidden><i class="fas fa-fw fa-envelope" aria-hidden="true"></i> <a></a></li>
+                {%- if include.version == "full" %}
+                <li data-field="whatsapp" hidden><i class="fab fa-fw fa-whatsapp" aria-hidden="true"></i> <a>WhatsApp</a></li>
+                <li data-field="telegram" hidden><i class="fab fa-fw fa-telegram" aria-hidden="true"></i> <a>Telegram</a></li>
+                {%- endif %}
+            </ul>
+        </div>
+        <div class="card">
+            <div class="card-header"><span class="label">Find me online:</span></div>
+            <ul class="card-body visit-list">
+                <li><i class="fas fa-fw fa-globe" aria-hidden="true"></i> <a href="{{ '/' | absolute_url }}">Website</a></li>
+                <li><i class="{{ linkedin.icon }}" aria-hidden="true"></i> <a href="{{ linkedin.url }}">{{ linkedin.label }}</a></li>
+                {%- if include.version == "social" or include.version == "full" %}
+                <li data-field="facebook" hidden><i class="fab fa-fw fa-facebook" aria-hidden="true"></i> <a>Facebook</a></li>
+                <li data-field="twitter" hidden><i class="fab fa-fw fa-x-twitter" aria-hidden="true"></i> <a>X (Twitter)</a></li>
+                <li data-field="instagram" hidden><i class="fab fa-fw fa-instagram" aria-hidden="true"></i> <a>Instagram</a></li>
+                {%- endif %}
+            </ul>
+        </div>
+    </div>
+    <p class="visit-actions"><button type="button" id="card-save" class="btn btn-primary">Save contact</button></p>
+</div>
+
+<script>
+(function () {
+    var blob = {{ site.data.cards[include.version] | jsonify }};
+    var status = document.getElementById('card-status');
+    // another key in the same tab
+    window.addEventListener('hashchange', function () { location.reload(); });
+
+    function bytes(base64) {
+        base64 = base64.replace(/-/g, '+').replace(/_/g, '/');
+        return Uint8Array.from(atob(base64), function (c) { return c.charCodeAt(0); });
+    }
+
+    function show(field, href, text) {
+        var item = document.querySelector('[data-field="' + field + '"]');
+        if (!item) return; // not on this version of the card
+        var link = item.querySelector('a');
+        link.href = href;
+        if (text) link.textContent = text;
+        item.hidden = false;
+    }
+
+    // vCard 3.0 text values
+    function escape(value) {
+        return value.replace(/[\\;,]/g, '\\$&');
+    }
+
+    // the social accounts are written nowhere in clear: their addresses are completed here
+    var networks = { facebook: 'https://www.facebook.com/', twitter: 'https://x.com/', instagram: 'https://www.instagram.com/' };
+
+    function profile(data, network) {
+        return networks[network] + encodeURIComponent(data[network]);
+    }
+
+    function save(data) {
+        var lines = ['BEGIN:VCARD', 'VERSION:3.0',
+            'N:' + escape({{ site.author.name | split: " " | last | jsonify }}) + ';' + escape({{ site.author.name | split: " " | first | jsonify }}) + ';;;',
+            'FN:' + escape({{ site.author.name | jsonify }}),
+            'ORG:' + escape({{ employer.name | jsonify }}),
+            'TITLE:' + escape({{ job_title | jsonify }})];
+        if (data.email) lines.push('EMAIL;TYPE=INTERNET:' + escape(data.email));
+        if (data.phone) lines.push('TEL;TYPE=CELL:' + data.phone.replace(/ /g, ''));
+        lines.push('URL:' + {{ '/' | absolute_url | jsonify }});
+        Object.keys(networks).forEach(function (network) {
+            if (data[network]) lines.push('URL:' + profile(data, network));
+        });
+        lines.push('END:VCARD', '');
+
+        var link = document.createElement('a');
+        link.href = URL.createObjectURL(new Blob([lines.join('\r\n')], { type: 'text/vcard' }));
+        link.download = {{ site.author.name | replace: " ", "-" | append: ".vcf" | jsonify }};
+        link.click();
+        setTimeout(function () { URL.revokeObjectURL(link.href); }, 10000);
+    }
+
+    // The first visit is not handled by the service worker yet: ask for the page again, so that it is saved
+    function keepOffline() {
+        if (!('serviceWorker' in navigator) || navigator.serviceWorker.controller) return;
+        navigator.serviceWorker.addEventListener('controllerchange', function () {
+            fetch(location.pathname);
+        }, { once: true });
+    }
+    keepOffline();
+
+    async function open() {
+        if (!blob) throw new Error('not built');
+        var data = bytes(blob);
+        var key = await crypto.subtle.importKey('raw', bytes(location.hash.slice(1)), 'AES-GCM', false, ['decrypt']);
+        var plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: data.slice(0, 12) }, key, data.slice(12));
+        return JSON.parse(new TextDecoder().decode(plain));
+    }
+
+    open().then(function (data) {
+        if (data.email) show('email', 'mailto:' + data.email, data.email);
+        if (data.phone) {
+            show('phone', 'tel:' + data.phone.replace(/ /g, ''), data.phone);
+            show('whatsapp', 'https://wa.me/' + data.phone.replace(/\D/g, ''));
+        }
+        if (data.telegram) show('telegram', 'https://t.me/' + encodeURIComponent(data.telegram));
+        Object.keys(networks).forEach(function (network) {
+            if (data[network]) show(network, profile(data, network));
+        });
+        // email and phone are optional: no empty box
+        var touch = document.getElementById('card-touch');
+        touch.hidden = !touch.querySelector('li:not([hidden])');
+        document.getElementById('card-save').addEventListener('click', function () { save(data); });
+        document.getElementById('card-contacts').hidden = false;
+        status.hidden = true;
+    }).catch(function () {
+        status.textContent = 'The contacts cannot be shown: the link is incomplete or no longer valid.';
+    });
+})();
+</script>
