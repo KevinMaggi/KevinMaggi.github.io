@@ -56,9 +56,10 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
+    // The caches are shared by every site on this domain: leave those of /Squadra-di-Matematica-del-Kope/
     const names = await caches.keys();
     await Promise.all(names
-      .filter((name) => name !== CACHE && name !== CDN_CACHE)
+      .filter((name) => name !== CACHE && name !== CDN_CACHE && !name.startsWith('squadra-kope-'))
       .map((name) => caches.delete(name)));
     if (self.registration.navigationPreload) await self.registration.navigationPreload.enable();
     await self.clients.claim();

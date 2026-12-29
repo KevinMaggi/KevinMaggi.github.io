@@ -33,8 +33,13 @@ end
 missing = values.select { |_, value| value.empty? }.keys
 abort "Visit cards: missing #{missing.join(', ')}" unless missing.empty?
 
-keys = values.values_at('CARD_KEY', 'CARD_DETAILED_KEY', 'CARD_SOCIAL_KEY', 'CARD_FULL_KEY')
-abort 'Visit cards: each key must be 22 base64url characters' unless keys.all? { |key| key.match?(/\A[A-Za-z0-9_-]{22}\z/) }
+# 16 bytes in base64url: 22 characters, the last of which holds only 2 bits
+key_names = %w[CARD_KEY CARD_DETAILED_KEY CARD_SOCIAL_KEY CARD_FULL_KEY]
+invalid = key_names.reject { |name| values[name].match?(/\A[A-Za-z0-9_-]{21}[AQgw]\z/) }
+unless invalid.empty?
+  abort "Visit cards: not a key: #{invalid.join(', ')}. Generate each with: ruby -rsecurerandom -e 'puts SecureRandom.urlsafe_base64(16)'"
+end
+keys = values.values_at(*key_names)
 abort 'Visit cards: the keys must be different' if keys.uniq.size < keys.size
 abort 'Visit cards: the passphrase must be at least 20 characters' if values['CARD_PASSPHRASE'].length < 20
 abort 'Visit cards: the phone must be in international format (+39 ...)' unless phone.empty? || phone.match?(/\A\+[\d ]+\z/)

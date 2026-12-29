@@ -1,5 +1,6 @@
 ---
 # Replaces the robots.txt of jekyll-sitemap, which only names the sitemap.
+# Crawlers read only this file for the whole domain, so it also names the sitemap of the Squadra site (another repository).
 # Pages kept out of search engines are not disallowed here: crawlers have to read them to see their noindex.
 layout: null
 sitemap: false
@@ -8,3 +9,4 @@ User-agent: *
 Allow: /
 
 Sitemap: {{ "/sitemap.xml" | absolute_url }}
+Sitemap: {{ "/Squadra-di-Matematica-del-Kope/sitemap.xml" | absolute_url }}

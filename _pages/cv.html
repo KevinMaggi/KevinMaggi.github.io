@@ -560,6 +560,11 @@ For additional information about my research activity and publications, please v
                         </a>
                     {%- endif -%}
                         
+                    {%- if event.team -%}
+                        <div class="team">
+                            <span class="label">Team</span>: <a href="{{- event.team.url -}}" target="_blank"{% if event.team.lang %} lang="{{ event.team.lang }}" hreflang="{{ event.team.lang }}"{% endif %}>{{- event.team.name -}}</a>
+                        </div>
+                    {%- endif -%}
                     {%- if event.levels -%}
                         <div class="levels">
                             <span class="label">Levels</span>:

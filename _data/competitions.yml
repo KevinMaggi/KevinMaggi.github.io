@@ -8,6 +8,10 @@
 #         name:
 #         acronym:
 #         url:
+#       team:  (null for none)
+#         name:
+#         url:
+#         lang:  (language of the name and page, if not English)
 #       from: (null for no dates)
 #       to:  (null for "current")
 #       levels:
@@ -36,6 +40,10 @@
         name: Italian Mathematical Union
         acronym: UMI
         url: https://umi.dm.unibo.it
+      team:
+        name: Squadra di Matematica del Kope
+        url: https://kevinmaggi.github.io/Squadra-di-Matematica-del-Kope/
+        lang: it
       levels:
         - level: Institute
           speciality: individual
